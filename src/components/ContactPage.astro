@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { contact } from '../data/contact';
+import { translations, localizedPath, type Locale } from '../data/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+<Layout locale={locale} title={`${t.contact} — Emirhan Güler`} description={t.contactDescription}>
+  <section class="contact-page shell" aria-labelledby="message-title">
+    <div class="contact-copy">
+      <p class="intro-label">{t.contact}</p>
+      <h1 id="message-title">{t.sendMessage}</h1>
+      <p>{t.contactIntro}</p>
+      <a class="contact-email" href={`mailto:${contact.recipient}`}>{contact.recipient} <span aria-hidden="true">↗</span></a>
+      <a class="contact-back" href={localizedPath('/', locale)}>← {t.home}</a>
+    </div>
+    <form class="message-form" action={contact.formAction} method="POST" data-endpoint={contact.ajaxEndpoint} data-messages={JSON.stringify(t.form)} aria-label={t.contactForm}>
+      <div class="form-pair">
+        <div class="form-field"><label for="sender-name">{t.name} <span>{t.optional}</span></label><input id="sender-name" name="name" type="text" autocomplete="name" maxlength="80" /></div>
+        <div class="form-field"><label for="sender-email">{t.email} <span>{t.optional}</span></label><input id="sender-email" name="email" type="email" autocomplete="email" maxlength="254" /></div>
+      </div>
+      <div class="form-field"><label for="message-subject">{t.subject} <span>{t.optional}</span></label><input id="message-subject" name="subject" type="text" maxlength="120" /></div>
+      <div class="form-field"><label for="message-body">{t.message}</label><textarea id="message-body" name="message" rows="6" required minlength="10" maxlength="5000" placeholder={t.placeholder} aria-describedby="message-hint"></textarea><p id="message-hint" class="form-hint">{t.hint}</p></div>
+      <div class="form-trap" aria-hidden="true"><label for="website-check">{t.honeypot}</label><input id="website-check" type="text" name="_honey" tabindex="-1" autocomplete="off" /></div>
+      <input type="hidden" name="_template" value="table" />
+      <p class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      <div class="form-submit-row"><p>{t.serviceBefore} <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>{locale === 'tr' ? ' ' : ''}{t.serviceAfter} <a href={localizedPath('/privacy/', locale)}>{t.privacy}</a></p><button class="button-primary" type="submit">{t.form.submit} <span aria-hidden="true">↗</span></button></div>
+      <noscript><p class="form-hint">{t.noScript}</p></noscript>
+    </form>
+  </section>
+</Layout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.message-form');
+  const messages: Record<string, string> = JSON.parse(form?.dataset.messages ?? '{}');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const message = form?.querySelector<HTMLTextAreaElement>('#message-body');
+  message?.addEventListener('input', () => message.setCustomValidity(''));
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!status || !submit || !message || submit.disabled) return;
+    message.setCustomValidity(message.value.trim().length < 10 ? messages.validation : '');
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if (String(data.get('_honey') ?? '').trim()) return;
+    const subject = String(data.get('subject') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const payload: Record<string, string> = {
+      name: String(data.get('name') ?? '').trim() || messages.anonymous,
+      message: message.value.trim(),
+      _subject: subject ? `${messages.subjectPrefix}${subject}` : messages.defaultSubject,
+      _template: 'table',
+      _honey: '',
+    };
+    if (email) payload.email = email;
+    if (subject) payload.subject = subject;
+    status.hidden = true;
+    status.removeAttribute('data-state');
+    submit.disabled = true;
+    submit.textContent = messages.sending;
+    form.setAttribute('aria-busy', 'true');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(form.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (/need.*activat|activat.*(?:form|email)|confirm.*email|verif.*email|check.*(?:inbox|email)/i.test(String(result.message ?? ''))) {
+        throw new Error('activation');
+      }
+      if (!response.ok || String(result.success) !== 'true') {
+        throw new Error('delivery');
+      }
+      status.textContent = messages.success;
+      status.dataset.state = 'success';
+      form.reset();
+    } catch (error) {
+      status.textContent = error instanceof Error && error.message === 'activation'
+        ? messages.activation
+        : messages.failure;
+      status.dataset.state = 'error';
+    } finally {
+      window.clearTimeout(timeout);
+      status.hidden = false;
+      status.focus({ preventScroll: true });
+      submit.disabled = false;
+      submit.textContent = `${messages.submit} ↗`;
+      form.removeAttribute('aria-busy');
+    }
+  });
+</script>

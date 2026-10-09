@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Atmosphere from './Atmosphere.astro';
+import { profile } from '../data/profile';
+import AppsShowcase from './AppsShowcase.astro';
+import { translations, localizedPath, type Locale } from '../data/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = translations[locale];
+import { Image } from 'astro:assets';
+import character from '../assets/emirhan-developer-game.png';
+---
+<Layout locale={locale}>
+  <section id="about" class="intro home-intro" aria-labelledby="intro-title">
+    <Atmosphere />
+    <div class="hero-grid shell">
+    <div class="intro-content">
+      <p class="intro-label">{t.title}</p>
+      <h1 id="intro-title">{profile.name}</h1>
+      <p class="introduction">{t.introduction}</p>
+      <div class="intro-actions"><a class="button-primary" href={`${localizedPath('/', locale)}#apps`}>{t.exploreApps} <span aria-hidden="true">↗</span></a><a class="button-outline" href={localizedPath('/contact/', locale)}>{t.sendMessage}</a></div>
+    </div>
+    <figure class="hero-character">
+      <Image src={character} alt={t.characterAlt} widths={[320, 480, 640, 800]} sizes="(max-width: 767px) 300px, (max-width: 1023px) 340px, 480px" width={480} format="webp" quality={86} loading="eager" fetchpriority="high" />
+    </figure>
+    </div>
+  </section>
+  <AppsShowcase locale={locale} />
+</Layout>

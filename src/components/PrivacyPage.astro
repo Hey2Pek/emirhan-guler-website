@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Locale } from '../data/i18n';
+import type { PrivacyDocument } from '../data/privacy';
+import { profile } from '../data/profile';
+interface Props { locale: Locale; content: PrivacyDocument; brand: string; backPath: string; icon?: string; }
+const { locale, content: t, brand, backPath, icon } = Astro.props;
+---
+<Layout locale={locale} title={`${brand} — ${t.title}`} description={t.intro}>
+  <div class="shell ch-policy">
+    <header class="ch-policy-header"><a class="ch-back" href={backPath}>← {t.back}</a><div class="ch-policy-brand">{icon && <img src={icon} alt="" width="48" height="48" />}<span>{brand}</span></div><h1>{t.title}</h1><p class="ch-date">{t.updated}</p><p class="ch-policy-intro">{t.intro}</p></header>
+    <div class="ch-policy-layout"><aside class="ch-policy-index" aria-label={t.contents}><p>{t.contents}</p><ol>{t.sections.map(section => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></aside>
+      <article class="ch-policy-body" aria-label={t.title}>{t.sections.map((section, index) => <section id={section.id}><h2>{index + 1}. {section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}
+        <section class="ch-policy-links" aria-labelledby="provider-privacy"><h2 id="provider-privacy">{t.linksTitle}</h2><ul>{t.links.map(link => <li><a href={link.href}>{link.label} ↗</a></li>)}</ul><a class="button-primary" href={`mailto:${profile.email}?subject=${encodeURIComponent(`${brand} Privacy`)}`}>{t.contact}</a></section>
+      </article>
+    </div>
+  </div>
+</Layout>
+<style>
+  .ch-policy{padding-block:48px 96px}.ch-back{display:inline-block;color:var(--color-muted);font-size:14px;padding-block:8px}.ch-back:hover{color:var(--color-ink)}
+  .ch-policy-header{max-width:800px;margin-bottom:64px}.ch-policy-brand{display:flex;align-items:center;gap:12px;margin:40px 0 24px;font-weight:500}.ch-policy-brand img{border-radius:12px}
+  h1{font-size:56px}.ch-date{font-size:13px;color:var(--color-muted);margin:20px 0}.ch-policy-intro{color:var(--color-body);line-height:1.8;margin:24px 0 0}
+  .ch-policy-layout{display:grid;grid-template-columns:240px minmax(0,720px);gap:64px;align-items:start;border-top:1px solid var(--color-hairline);padding-top:48px}
+  .ch-policy-index{position:sticky;top:32px}.ch-policy-index p{font-size:12px;font-weight:500;margin:0 0 20px}.ch-policy-index ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:13px;line-height:1.6;color:var(--color-muted)}.ch-policy-index a:hover{text-decoration:underline;color:var(--color-ink)}
+  .ch-policy-body section{scroll-margin-top:32px;margin-bottom:40px}.ch-policy-body h2{font:300 32px/1.15 var(--font-display);letter-spacing:-.32px;margin:0 0 20px}.ch-policy-body p{font-size:15px;line-height:1.85;color:var(--color-body);margin:0 0 16px}
+  .ch-policy-links{border-top:1px solid var(--color-hairline);padding-top:32px}.ch-policy-links ul{padding-left:20px;font-size:14px;line-height:1.7}.ch-policy-links li{margin-bottom:12px}.ch-policy-links li a{text-decoration:underline;text-underline-offset:4px}.ch-policy-links .button-primary{margin-top:16px}
+  @media(max-width:1023px){.ch-policy-layout{grid-template-columns:200px minmax(0,1fr);gap:32px}}
+  @media(max-width:767px){.ch-policy{padding-block:24px 64px}.ch-policy-header{margin-bottom:40px}h1{font-size:40px;letter-spacing:-.8px}.ch-policy-layout{grid-template-columns:1fr;padding-top:32px;gap:40px}.ch-policy-index{position:static}.ch-policy-index ol{grid-template-columns:1fr 1fr;gap:12px 24px}.ch-policy-body h2{font-size:28px}.ch-policy-body p{font-size:14px}}
+</style>

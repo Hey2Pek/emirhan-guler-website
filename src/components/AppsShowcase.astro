@@ -1,0 +1,75 @@
+---
+import { apps } from '../data/apps';
+import AppLogo from './AppLogo.astro';
+import { translations, localizedPath, type Locale } from '../data/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = translations[locale];
+const appLabel = (name: string, label: string) => locale === 'tr' ? `${name} ${label}` : `${label} ${name}`;
+---
+<section id="apps" class="apps-showcase shell" aria-labelledby="apps-title">
+  <div class="section-heading"><h2 id="apps-title">{t.apps}</h2></div>
+  <div class="showcase-frame">
+    <div class="showcase-body" role="region" aria-roledescription={t.carousel} aria-label={t.gallery} tabindex="0">
+      {apps.map((app, i) => {
+        const previous = (i - 1 + apps.length) % apps.length;
+        const next = (i + 1) % apps.length;
+        return <div class="app-panel" role="group" aria-roledescription={t.slide} aria-label={`${app.name}, ${i + 1} / ${apps.length}`} data-app-name={app.name} hidden={i !== 0}>
+          <div class:list={['showcase-visual', `visual-${app.slug}`]}>
+            <span class="showcase-halo" aria-hidden="true"></span>
+            <button type="button" class="showcase-neighbor neighbor-left" data-select-index={previous} aria-label={appLabel(apps[previous].name, t.featureApp)}><AppLogo app={apps[previous]} /><span class="neighbor-name">{apps[previous].name}</span></button>
+            <a class="showcase-logo-link" href={localizedPath(`/apps/${app.slug}/`, locale)} aria-label={appLabel(app.name, t.openApp)}><AppLogo app={app} /></a>
+            <button type="button" class="showcase-neighbor neighbor-right" data-select-index={next} aria-label={appLabel(apps[next].name, t.featureApp)}><AppLogo app={apps[next]} /><span class="neighbor-name">{apps[next].name}</span></button>
+          </div>
+          <div class="showcase-caption"><a href={localizedPath(`/apps/${app.slug}/`, locale)}>{app.name} <span aria-hidden="true">↗</span></a></div>
+        </div>;
+      })}
+      <div class="showcase-controls"><button type="button" class="showcase-prev" aria-label={t.previousApp}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m11 4-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button><button type="button" class="showcase-next" aria-label={t.nextApp}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button></div>
+      <p class="visually-hidden carousel-announcement" role="status" aria-atomic="true">{apps[0].name}, 1 / {apps.length}</p>
+    </div>
+  </div>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.showcase-body');
+  const panels = Array.from(gallery?.querySelectorAll<HTMLElement>('.app-panel') ?? []);
+  const announcement = gallery?.querySelector('.carousel-announcement');
+  let selected = 0;
+  function select(index: number) {
+    if (!panels.length) return;
+    const moveFocus = panels[selected]?.contains(document.activeElement);
+    selected = (index + panels.length) % panels.length;
+    panels.forEach((panel, i) => { panel.hidden = i !== selected; });
+    if (announcement) announcement.textContent = `${panels[selected].dataset.appName}, ${selected + 1} / ${panels.length}`;
+    if (moveFocus) gallery?.focus({ preventScroll: true });
+  }
+  gallery?.querySelectorAll<HTMLButtonElement>('[data-select-index]').forEach(button => {
+    button.addEventListener('click', () => select(Number(button.dataset.selectIndex)));
+  });
+  gallery?.querySelector('.showcase-prev')?.addEventListener('click', () => select(selected - 1));
+  gallery?.querySelector('.showcase-next')?.addEventListener('click', () => select(selected + 1));
+  gallery?.addEventListener('keydown', event => {
+    const target = event.key === 'ArrowRight' ? selected + 1 : event.key === 'ArrowLeft' ? selected - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? panels.length - 1 : null;
+    if (target !== null) { event.preventDefault(); select(target); }
+  });
+  let touchStart: { x: number; y: number } | null = null;
+  let suppressClickUntil = 0;
+  gallery?.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    touchStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+  }, { passive: true });
+  gallery?.addEventListener('touchend', event => {
+    const touch = event.changedTouches[0];
+    if (!touchStart || !touch) return;
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      suppressClickUntil = Date.now() + 400;
+      select(selected + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+  gallery?.addEventListener('touchcancel', () => { touchStart = null; });
+  gallery?.addEventListener('click', event => {
+    if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); }
+  }, true);
+</script>

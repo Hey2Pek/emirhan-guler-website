@@ -1,0 +1,87 @@
+---
+import { apps } from '../data/apps';
+import AppLogo from './AppLogo.astro';
+import { translations, localizedPath, type Locale } from '../data/i18n';
+interface Props { locale?: Locale; }
+const { locale = 'tr' } = Astro.props;
+const t = translations[locale];
+const home = localizedPath('/', locale);
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="announcement">
+    <div class="announcement-inner shell">
+      <p><span>{apps.map(app => app.name).join(' · ')}</span></p>
+      <a href={`${home}#apps`}>{t.discover} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="shell header-inner">
+    <button class="menu-toggle" type="button" aria-label={t.openMenu} data-open-label={t.openMenu} data-close-label={t.closeMenu} aria-expanded="false" aria-controls="navigation"><span class="menu-label">{t.menu}</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+    <nav id="navigation" aria-label={t.navigation}>
+      <a class="nav-about" href={`${home}#about`} aria-current={currentPath === home ? 'page' : undefined}>{t.about}</a>
+      <div class="apps-menu">
+        <button class:list={['apps-trigger', { active: currentPath.startsWith(localizedPath('/apps/', locale)) }]} type="button" aria-expanded="false" aria-controls="apps-dropdown">{t.apps} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></button>
+        <div class="apps-dropdown" id="apps-dropdown" hidden>
+          <div class="dropdown-overview"><span class="dropdown-label">{t.apps}</span><a href={`${home}#apps`}>{t.allApps}</a></div>
+          <div class="dropdown-apps">{apps.map(app => <a class="dropdown-app" href={localizedPath(`/apps/${app.slug}/`, locale)} aria-current={currentPath === localizedPath(`/apps/${app.slug}/`, locale) ? 'page' : undefined}><AppLogo app={app} small /><span><strong>{app.name}</strong></span></a>)}</div>
+        </div>
+      </div>
+      <a class="nav-contact" href={localizedPath('/contact/', locale)} aria-current={currentPath === localizedPath('/contact/', locale) ? 'page' : undefined}>{t.getInTouch} <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="language-switcher" role="group" aria-label={t.language}>
+      <a href={localizedPath(currentPath, 'tr')} data-language-link lang="tr" hreflang="tr" aria-label="Türkçe" title="Türkçe" aria-current={locale === 'tr' ? 'true' : undefined}>TR</a>
+      <a href={localizedPath(currentPath, 'en')} data-language-link lang="en" hreflang="en" aria-label="English" title="English" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+    </div>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#navigation');
+  const appsMenu = document.querySelector<HTMLElement>('.apps-menu');
+  const appsTrigger = document.querySelector<HTMLButtonElement>('.apps-trigger');
+  const appsDropdown = document.querySelector<HTMLElement>('.apps-dropdown');
+  function closeApps() {
+    appsTrigger?.setAttribute('aria-expanded', 'false');
+    if (appsDropdown) appsDropdown.hidden = true;
+  }
+  function closeMenu() {
+    closeApps();
+    toggle?.setAttribute('aria-expanded', 'false');
+    if (toggle) toggle.setAttribute('aria-label', toggle.dataset.openLabel!);
+    navigation?.classList.remove('open');
+  }
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!);
+    navigation?.classList.toggle('open', open);
+  });
+  navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  appsTrigger?.addEventListener('click', () => {
+    const open = appsTrigger.getAttribute('aria-expanded') !== 'true';
+    appsTrigger.setAttribute('aria-expanded', String(open));
+    if (appsDropdown) appsDropdown.hidden = !open;
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !appsMenu?.contains(event.target)) closeApps();
+  });
+  navigation?.addEventListener('focusout', event => {
+    if (!(event.relatedTarget instanceof Node) || !navigation.contains(event.relatedTarget)) closeApps();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (appsTrigger?.getAttribute('aria-expanded') === 'true') { closeApps(); appsTrigger.focus(); }
+    else if (toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); }
+  });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
+  function syncLanguageLinks() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-language-link]').forEach(link => {
+      const url = new URL(link.href);
+      url.hash = window.location.hash;
+      url.search = window.location.search;
+      link.href = url.href;
+    });
+  }
+  syncLanguageLinks();
+  window.addEventListener('hashchange', syncLanguageLinks);
+</script>

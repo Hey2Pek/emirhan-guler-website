@@ -1,0 +1,13 @@
+---
+import PrivacyPage from './PrivacyPage.astro';
+import { colorhopPrivacy } from '../data/colorhop-privacy';
+import { localizedPath, type Locale } from '../data/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = colorhopPrivacy[locale];
+const content = { ...t, links: [
+  { label: t.googlePrivacy, href: `https://policies.google.com/privacy?hl=${locale}` },
+  { label: t.googlePartners, href: `https://policies.google.com/technologies/partner-sites?hl=${locale}` },
+] };
+---
+<PrivacyPage locale={locale} content={content} brand="ColorHop" backPath={localizedPath('/apps/colorhop/', locale)} icon="/apps/colorhop/icon.webp" />

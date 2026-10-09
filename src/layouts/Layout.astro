@@ -1,0 +1,35 @@
+---
+import Header from '../components/Header.astro';
+import { profile } from '../data/profile';
+import { translations, localizedPath, type Locale } from '../data/i18n';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/eb-garamond/400.css';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; locale?: Locale; }
+const { locale = 'tr' } = Astro.props;
+const t = translations[locale];
+const { title = `${profile.name} — ${t.title}`, description = t.introduction } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const languageUrl = (language: Locale) => new URL(localizedPath(Astro.url.pathname, language), Astro.site);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f5f5" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="tr" href={languageUrl('tr')} />
+    <link rel="alternate" hreflang="en" href={languageUrl('en')} />
+    <link rel="alternate" hreflang="x-default" href={languageUrl('tr')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header locale={locale} />
+    <main id="main"><slot /></main>
+    <footer id="contact" class="site-footer"><div class="shell"><span>© {new Date().getFullYear()} {profile.name}</span><div class="footer-links"><a class="footer-contact" href={localizedPath('/privacy/', locale)}>{t.privacy}</a><a class="footer-contact" href={`mailto:${profile.email}`}>{t.contact} · {profile.email} <span aria-hidden="true">↗</span></a></div></div></footer>
+  </body>
+</html>

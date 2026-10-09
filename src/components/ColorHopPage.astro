@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Atmosphere from './Atmosphere.astro';
+import { colorhop } from '../data/colorhop';
+import { localizedPath, type Locale } from '../data/i18n';
+import type { AppContent } from '../data/apps';
+import { profile } from '../data/profile';
+interface Props { app: AppContent; locale: Locale; }
+const { app, locale } = Astro.props;
+const t = colorhop[locale];
+const privacyPath = localizedPath('/apps/colorhop/privacy/', locale);
+---
+<Layout locale={locale} title="ColorHop — Emirhan Güler" description={t.description}>
+  <section class="ch-hero" aria-labelledby="colorhop-title">
+    <Atmosphere />
+    <div class="shell ch-hero-grid">
+      <div class="ch-copy">
+        <img class="ch-wordmark" src="/apps/colorhop/wordmark.webp" alt="ColorHop" width="900" height="300" />
+        <p class="ch-eyebrow">{t.label}</p>
+        <h1 id="colorhop-title">{t.title}</h1>
+        <p class="ch-lead">{t.description}</p>
+        <div class="ch-actions">
+          <a class="button-primary" href={app.appStoreUrl || '#how-to-play'}>{app.appStoreUrl ? t.store : t.discover}<span aria-hidden="true">↗</span></a>
+          <a class="button-outline" href={privacyPath}>{t.privacy}</a>
+        </div>
+      </div>
+      <figure class="ch-hero-visual">
+        <img src="/apps/colorhop/home.webp" alt={t.heroAlt} width="472" height="840" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+  <section id="how-to-play" class="shell ch-section" aria-labelledby="ch-how">
+    <div class="ch-section-heading"><p class="ch-eyebrow">{t.howLabel}</p><h2 id="ch-how">{t.howTitle}</h2><p>{t.howDescription}</p></div>
+    <div class="ch-steps">{t.steps.map((step, index) => <article class="ch-step"><span class="ch-step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
+  </section>
+  <section class="shell ch-section" aria-labelledby="ch-gallery">
+    <div class="ch-section-heading"><p class="ch-eyebrow">{t.galleryLabel}</p><h2 id="ch-gallery">{t.galleryTitle}</h2><p>{t.galleryDescription}</p></div>
+    <div class="ch-gallery">{t.shots.map(shot => <figure class="ch-shot"><a class="ch-shot-link" href={`/apps/colorhop/${shot.file}`} target="_blank" rel="noopener noreferrer" aria-label={shot.alt}><img src={`/apps/colorhop/${shot.file}`} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" /></a><figcaption><h3>{shot.title}</h3><p>{shot.text}</p></figcaption></figure>)}</div>
+    <p class="ch-note">{t.screenshotsNote}</p>
+  </section>
+  <section class="shell ch-section ch-details" aria-labelledby="ch-more"><h2 id="ch-more">{t.moreTitle}</h2><p>{t.moreText}</p></section>
+  <section class="shell ch-support" aria-labelledby="ch-support"><div><h2 id="ch-support">{t.supportTitle}</h2><p>{t.supportText}</p></div><div class="ch-actions"><a class="button-primary" href={`mailto:${profile.email}?subject=ColorHop`}>{t.support}<span aria-hidden="true">↗</span></a><a class="button-outline" href={privacyPath}>{t.privacy}</a></div></section>
+</Layout>
+<style>
+  .ch-hero{position:relative;isolation:isolate;overflow:hidden;padding:48px 0 80px}
+  .ch-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center}
+  .ch-wordmark{width:200px;height:auto;display:block;margin-bottom:32px}
+  .ch-eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:500;color:var(--color-muted);margin:0 0 20px}
+  .ch-copy h1{max-width:620px;text-wrap:balance}
+  .ch-lead{max-width:500px;color:var(--color-body);margin:24px 0 0;line-height:1.7}
+  .ch-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:32px}
+  .ch-actions a{margin:0;gap:24px;min-height:48px}
+  .ch-hero-visual{margin:0;position:relative;display:flex;justify-content:center;padding:24px}
+  .ch-hero-visual::before{content:'';position:absolute;inset:15% -20%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,var(--color-lavender),transparent 65%);filter:blur(32px);opacity:.45}
+  .ch-hero-visual img{width:min(100%,290px);height:auto;border-radius:24px;border:1px solid var(--color-hairline);box-shadow:var(--shadow-float)}
+  .ch-section{padding-block:var(--space-section);border-top:1px solid var(--color-hairline);scroll-margin-top:32px}
+  .ch-section-heading{max-width:680px;margin-bottom:48px}
+  h2{font:300 48px/1.08 var(--font-display);letter-spacing:-.96px;margin:0;text-wrap:balance}
+  .ch-section-heading>p:last-child{color:var(--color-body);max-width:580px;margin:24px 0 0;line-height:1.7}
+  .ch-steps,.ch-gallery{display:grid;gap:24px}
+  .ch-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ch-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ch-step{padding:32px 24px;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:16px}
+  .ch-step-number{display:block;font:300 32px/1 var(--font-display);color:var(--color-muted);margin-bottom:32px}
+  h3{font:500 18px/1.4 var(--font-body);margin:0 0 12px;letter-spacing:0}
+  .ch-step p,.ch-shot p{color:var(--color-body);font-size:15px;line-height:1.65;margin:0}
+  .ch-shot{margin:0;min-width:0}
+  .ch-shot-link{display:block;padding:24px;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:24px}
+  .ch-shot img{display:block;width:100%;height:auto;border-radius:12px}
+  .ch-shot figcaption{padding:24px 4px 0}
+  .ch-note{font-size:12px;color:var(--color-muted);margin:32px 0 0}
+  .ch-details{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .ch-details p{color:var(--color-body);line-height:1.8;margin:0}
+  .ch-support{border-top:1px solid var(--color-hairline);padding-block:80px 96px;display:flex;justify-content:space-between;align-items:center;gap:48px}
+  .ch-support h2{font-size:36px;letter-spacing:-.36px}
+  .ch-support p{max-width:540px;color:var(--color-body);margin:16px 0 0}
+  .ch-support .ch-actions{margin:0;flex-shrink:0;flex-direction:column;align-items:stretch}
+  @media(max-width:1023px){.ch-hero-grid{gap:32px}.ch-copy h1{font-size:48px}.ch-shot-link{padding:16px}.ch-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.ch-details{gap:32px}.ch-support{align-items:flex-start}}
+  @media(max-width:767px){.ch-hero{padding:32px 0 64px}.ch-hero-grid{grid-template-columns:1fr;gap:32px}.ch-copy h1{font-size:40px;letter-spacing:-.8px}.ch-wordmark{width:160px;margin-bottom:24px}.ch-eyebrow{font-size:10px}.ch-hero-visual{padding:16px}.ch-hero-visual img{width:min(100%,280px)}.ch-section{padding-block:64px}h2{font-size:36px;letter-spacing:-.36px}.ch-steps,.ch-gallery,.ch-details{grid-template-columns:1fr}.ch-gallery{gap:40px}.ch-shot-link{max-width:340px;margin-inline:auto;padding:24px}.ch-section-heading{margin-bottom:32px}.ch-support{flex-direction:column;padding-block:64px;gap:24px}.ch-support .ch-actions{flex-direction:row}.ch-shot figcaption{max-width:340px;margin-inline:auto}.ch-lead{font-size:15px}}
+</style>

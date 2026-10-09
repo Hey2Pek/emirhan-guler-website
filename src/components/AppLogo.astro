@@ -1,0 +1,8 @@
+---
+import type { AppContent } from '../data/apps';
+interface Props { app: AppContent; small?: boolean; }
+const { app, small = false } = Astro.props;
+---
+<span class:list={['app-logo', { 'app-logo-small': small }]} aria-hidden="true">
+  {app.logo ? <img src={app.logo} alt="" width={small ? 32 : 240} height={small ? 32 : 240} /> : <span>{app.name[0]}</span>}
+</span>

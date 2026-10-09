@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const source = await readFile(new URL('../src/data/i18n.ts', import.meta.url), 'utf8');
+const module = { exports: {} };
+vm.runInNewContext(ts.transpile(source, { module: ts.ModuleKind.CommonJS }), { exports: module.exports });
+const { localizedPath } = module.exports;
+const routes = ['/', '/contact/', '/privacy/', '/apps/colorhop/', '/apps/colorhop/privacy/', '/apps/hydra/', '/apps/lotus/'];
+const pages = new Map();
+for (const route of routes) {
+  for (const locale of ['tr', 'en']) {
+    const path = localizedPath(route, locale);
+    pages.set(path, await readFile(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
+  }
+}
+
+test('switching language preserves the route and never duplicates the English prefix', () => {
+  for (const route of routes) {
+    const english = localizedPath(route, 'en');
+    assert.equal(localizedPath(english, 'tr'), route);
+    assert.equal(localizedPath(english, 'en'), english);
+  }
+});
+
+test('all localized static pages declare their language and link to their translated counterpart', () => {
+  for (const [path, html] of pages) {
+    const locale = path.startsWith('/en/') ? 'en' : 'tr';
+    const other = locale === 'tr' ? 'en' : 'tr';
+    const peer = localizedPath(path, other);
+    assert.ok(html.includes(`<html lang="${locale}">`), path);
+    assert.ok(html.includes(`hreflang="${other}" href="https://emirhan-guler.com${peer}"`), path);
+    assert.ok(html.includes(`rel="canonical" href="https://emirhan-guler.com${path}"`), path);
+    assert.ok(html.includes(`href="${peer}" data-language-link`), path);
+    assert.doesNotMatch(html, /yakında|coming soon/i);
+  }
+});
+
+test('internal links resolve, section targets exist and navigation stays in the selected language', async () => {
+  for (const [path, html] of pages) {
+    const locale = path.startsWith('/en/') ? 'en' : 'tr';
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
+      if (!href.startsWith('/') && !href.startsWith('#')) continue;
+      const target = new URL(href, `https://example.com${path}`);
+      if (/\.(webp|png)$/.test(target.pathname)) {
+        await access(new URL(`../dist${target.pathname}`, import.meta.url));
+        continue;
+      }
+      const targetHtml = pages.get(target.pathname);
+      assert.ok(targetHtml, `${path} -> ${href}`);
+      if (target.hash) assert.ok(targetHtml.includes(`id="${target.hash.slice(1)}"`), href);
+      if (!tag.includes('data-language-link')) {
+        assert.equal(target.pathname.startsWith('/en/'), locale === 'en', `${path} -> ${href}`);
+      }
+    }
+  }
+});
+
+test('English contact page includes translated form labels and runtime feedback', () => {
+  const html = pages.get('/en/contact/');
+  assert.match(html, /Your name/);
+  assert.match(html, /Your message/);
+  assert.match(html, /Sending…/);
+  assert.match(html, /Your message could not be sent/);
+  assert.doesNotMatch(html, /İletişim|Mesajınız|isteğe bağlı/);
+});
+
+test('ColorHop routes render the real page, privacy policy and all image assets', async () => {
+  for (const locale of ['tr', 'en']) {
+    const appPath = localizedPath('/apps/colorhop/', locale);
+    const html = pages.get(appPath);
+    assert.match(html, /class="ch-hero"/);
+    assert.match(html, /src="\/apps\/colorhop\/home.webp"/);
+    assert.match(html, /src="\/apps\/colorhop\/gameplay.webp"/);
+    assert.ok(html.includes(`href="${localizedPath('/apps/colorhop/privacy/', locale)}"`));
+    assert.match(html, /href="#how-to-play"/);
+    assert.doesNotMatch(html, /href=""/);
+    const privacyHtml = pages.get(localizedPath('/apps/colorhop/privacy/', locale));
+    assert.match(privacyHtml, /id="advertising"/);
+    assert.match(privacyHtml, /Google AdMob/);
+    for (const [, src] of (html + privacyHtml).matchAll(/<img\b[^>]*src="([^"]+)"/g)) {
+      await access(new URL(`../dist${src}`, import.meta.url));
+    }
+    assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/colorhop\/icon.webp"/);
+  }
+});
