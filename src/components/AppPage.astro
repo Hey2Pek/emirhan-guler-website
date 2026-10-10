@@ -2,13 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import Atmosphere from './Atmosphere.astro';
 import ColorHopPage from './ColorHopPage.astro';
+import ProductPage from './ProductPage.astro';
+import { hydra } from '../data/hydra';
 import type { AppContent } from '../data/apps';
 import { translations, type Locale } from '../data/i18n';
 interface Props { app: AppContent; locale: Locale; }
 const { app, locale } = Astro.props;
 const t = translations[locale];
 ---
-{app.slug === 'colorhop' ? <ColorHopPage app={app} locale={locale} /> : <Layout locale={locale} title={`${app.name} — Emirhan Güler`} description={`${app.name} — ${t.appDescription}`}>
+{app.slug === 'colorhop' ? <ColorHopPage app={app} locale={locale} /> : app.slug === 'hydra' ? <ProductPage app={app} locale={locale} content={hydra[locale]} /> : <Layout locale={locale} title={`${app.name} — Emirhan Güler`} description={`${app.name} — ${t.appDescription}`}>
   <section class="intro app-intro" aria-labelledby="app-title">
     <Atmosphere />
     <div class="intro-content">

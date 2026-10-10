@@ -1,0 +1,63 @@
+import type { Locale } from './i18n';
+import type { ProductContent } from './product';
+
+export const hydra = {
+  tr: {
+    label: 'GÜNÜN RİTMİNE UYAN SU TAKİBİ',
+    title: 'Küçük yudumlar. Sana uyan bir rutin.',
+    description: 'Su içmeyi gününün doğal bir parçası yap. Hydra; profilin, günlük hareketin, kaydettiğin egzersizler ve isteğe bağlı hava durumu bilgileriyle su hedefini tahmin eder, gün içindeki ilerlemeni takip etmene yardımcı olur.',
+    discover: 'Hydra’yı keşfet', privacy: 'Gizlilik politikası', store: 'App Store’da görüntüle',
+    wordmark: false, heroFile: 'home.webp', heroWidth: 720, heroHeight: 1600, howAnchor: 'how-it-works',
+    heroAlt: 'Hydra günlük takip ekranı: su hedefi, içilen miktar, kalan su ve günün içme planı.',
+    howLabel: 'NASIL ÇALIŞIR?', howTitle: 'Gününü tanı. Suyunu kaydet. Ritmini bul.',
+    howDescription: 'Karmaşık bir rutin değil; gün boyunca geri dönebileceğin sade bir takip alanı.',
+    steps: [
+      { title: 'Kendine göre başla', text: 'Profil bilgilerini ve uyku saatlerini belirle. Hydra, başlangıç hedefini tahmin eder ve suyu uyanık olduğun saatlere dağıtır.' },
+      { title: 'Her yudumu kaydet', text: 'Bardak ve şişe kısayollarıyla su ekle veya kendi ölçünü oluştur. İçecek ve egzersiz kayıtlarını da aynı yerden takip et.' },
+      { title: 'İlerlemeni gör', text: 'Günlük hedefini, kalan miktarı ve haftalık grafiğini incele. Hatırlatıcıların sıklığını kendi düzenine göre ayarla.' },
+    ],
+    galleryLabel: 'HYDRA’NIN İÇİNDEN',
+    galleryTitle: 'Bir bakışta hedefin. Bir dokunuşta kaydın.',
+    galleryDescription: 'Günlük takibinden antrenmanına kadar, su rutinini aynı yerde bir araya getir.',
+    screenshotsNote: 'Hydra’nın gerçek arayüzünden, örnek verilerle alınmış görüntüler. Ekranlar Türkçedir; cihazına göre görünüm farklılaşabilir.',
+    shots: [
+      { file: 'home.webp', width: 720, height: 1600, title: 'Gününü tek bakışta gör', text: 'Ne kadar su içtiğini, hedefine ne kadar kaldığını ve günün içme planını takip et. Küçük ilerlemelerin gün boyunca görünür olsun.', alt: 'Hydra günlük takip ekranında su ilerleme göstergesi ve günün planı.' },
+      { file: 'water.webp', width: 720, height: 1600, title: 'Her yudumu kolayca kaydet', text: 'Hazır miktarlardan birini seç, kendi bardağını kullan ya da özel bir miktar gir. Kaydını birkaç dokunuşla tamamla.', alt: 'Hydra su ekleme ekranında hazır su miktarları, bardak kısayolları ve özel miktar alanı.' },
+      { file: 'exercise.webp', width: 720, height: 1600, title: 'Hareketini de hesaba kat', text: 'Egzersiz türünü ve süresini seç. Desteklenen aktivitelerde mesafeni gir; tempona göre tahmini ek sıvı miktarını kaydetmeden önce gör.', alt: 'Hydra egzersiz kaydı ekranında koşu, süre, mesafe ve tahmini ek su miktarı.' },
+      { file: 'analytics.webp', width: 720, height: 1600, title: 'Rutinini zaman içinde tanı', text: 'Haftalık grafikte günlerini karşılaştır, toplam tüketimini ve hedef ilerlemeni incele. Tek bir güne değil, alışkanlığının bütününe bak.', alt: 'Hydra analiz ekranında haftalık su tüketim grafiği ve özet istatistikler.' },
+    ],
+    moreTitle: 'Senin rutinin. Senin kontrolün.',
+    moreText: 'Hydra için hesap açman gerekmez. Profilin ve takip kayıtların cihazında tutulur; geliştiricinin bir sunucusuna yüklenmez. Hava durumu açıkken şehir veya koordinatlar ilgili hizmetlere iletilir. Konum ve bildirim izinlerini sen yönetirsin; ayrıntıları gizlilik politikasında bulabilirsin.',
+    notice: 'Hydra genel iyi yaşam ve alışkanlık takibi içindir; gösterilen miktarlar tahmindir, tıbbi öneri değildir. Sıvı kısıtlaman veya özel bir sağlık durumun varsa sağlık uzmanının önerisini esas al.',
+    supportTitle: 'Bir sorunun ya da fikrin mi var?', supportText: 'Hydra hakkında geri bildirim, destek ve gizlilik soruları için doğrudan iletişime geçebilirsin.', support: 'İletişime geç',
+  },
+  en: {
+    label: 'WATER TRACKING THAT FITS YOUR DAY',
+    title: 'Small sips. A routine of your own.',
+    description: 'Make drinking water a natural part of your day. Hydra estimates a water target using your profile, everyday activity, logged workouts, and optional weather information, and helps you follow your progress throughout the day.',
+    discover: 'Explore Hydra', privacy: 'Privacy policy', store: 'View on the App Store',
+    wordmark: false, heroFile: 'home.webp', heroWidth: 720, heroHeight: 1600, howAnchor: 'how-it-works',
+    heroAlt: 'Hydra daily tracking screen showing the water target, logged amount, remaining water, and daily drinking plan.',
+    howLabel: 'HOW IT WORKS', howTitle: 'Know your day. Log your water. Find your rhythm.',
+    howDescription: 'Not a complicated routine, just a simple place to check in throughout your day.',
+    steps: [
+      { title: 'Start with your routine', text: 'Set your profile details and sleep schedule. Hydra estimates a starting target and distributes suggested amounts across your waking hours.' },
+      { title: 'Log every sip', text: 'Add water with glass and bottle shortcuts, or create your own serving size. Keep drink and workout entries together in one place.' },
+      { title: 'See your progress', text: 'Review your daily target, remaining amount, and weekly chart. Adjust reminder frequency to suit your routine.' },
+    ],
+    galleryLabel: 'INSIDE HYDRA',
+    galleryTitle: 'Your goal at a glance. Your next sip, one tap away.',
+    galleryDescription: 'From everyday tracking to your workouts, bring your water routine together in one place.',
+    screenshotsNote: 'Captured from Hydra’s actual interface using sample data. Screens are in Turkish; appearance may vary by device.',
+    shots: [
+      { file: 'home.webp', width: 720, height: 1600, title: 'See your day at a glance', text: 'Check how much water you have logged, what remains, and your drinking plan for the day. Keep the small steps in view as your day unfolds.', alt: 'Hydra daily tracking screen with the water progress indicator and daily plan.' },
+      { file: 'water.webp', width: 720, height: 1600, title: 'Make every sip easy to log', text: 'Choose a preset amount, use your own cup, or enter a custom serving. Complete your entry in just a few taps.', alt: 'Hydra water entry screen showing preset amounts, cup shortcuts, and a custom amount field.' },
+      { file: 'exercise.webp', width: 720, height: 1600, title: 'Let your movement count', text: 'Choose your workout and duration. Add distance for supported activities and preview the additional fluid estimate for your pace before saving.', alt: 'Hydra exercise entry screen with running, duration, distance, and an estimated additional water amount.' },
+      { file: 'analytics.webp', width: 720, height: 1600, title: 'Get to know your routine', text: 'Compare days in the weekly chart and review total intake and goal progress. Look beyond a single day to see your habits over time.', alt: 'Hydra analytics screen with a weekly water intake chart and summary statistics.' },
+    ],
+    moreTitle: 'Your routine. Your control.',
+    moreText: 'Hydra does not require an account. Your profile and tracking records stay on your device, rather than being uploaded to a developer-operated server. When weather is enabled, city queries or coordinates are sent to the relevant services. You control location and notification permissions; the privacy policy explains the details.',
+    notice: 'Hydra is for general wellness and habit tracking. Amounts are estimates, not medical advice. If you have a fluid restriction or a specific health condition, follow your healthcare professional’s guidance.',
+    supportTitle: 'Have a question or an idea?', supportText: 'Get in touch directly for Hydra feedback, support, and privacy questions.', support: 'Get in touch',
+  },
+} satisfies Record<Locale, ProductContent>;

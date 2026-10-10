@@ -1,12 +1,6 @@
 import type { Locale } from './i18n';
+import type { ProductContent } from './product';
 
-interface ColorHopShot { file: string; width: number; height: number; title: string; text: string; alt: string; }
-interface ColorHopContent {
-  label: string; title: string; description: string; discover: string; privacy: string; store: string; heroAlt: string;
-  howLabel: string; howTitle: string; howDescription: string; steps: { title: string; text: string }[];
-  galleryLabel: string; galleryTitle: string; galleryDescription: string; screenshotsNote: string; shots: ColorHopShot[];
-  moreTitle: string; moreText: string; supportTitle: string; supportText: string; support: string;
-}
 
 export const colorhop = {
   tr: {
@@ -61,4 +55,4 @@ export const colorhop = {
     moreText: 'Choose distinctive looks for your balls and their matching containers. Grow your collection with daily gifts, badges, and in-game coins. When you need a hand, try a hint, a timer freeze, or a portal wildcard.',
     supportTitle: 'Have a question or an idea?', supportText: 'Get in touch directly for ColorHop feedback, support, and privacy questions.', support: 'Get in touch',
   },
-} satisfies Record<Locale, ColorHopContent>;
+} satisfies Record<Locale, ProductContent>;

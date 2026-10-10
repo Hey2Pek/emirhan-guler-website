@@ -8,7 +8,7 @@ const source = await readFile(new URL('../src/data/i18n.ts', import.meta.url), '
 const module = { exports: {} };
 vm.runInNewContext(ts.transpile(source, { module: ts.ModuleKind.CommonJS }), { exports: module.exports });
 const { localizedPath } = module.exports;
-const routes = ['/', '/contact/', '/privacy/', '/apps/colorhop/', '/apps/colorhop/privacy/', '/apps/hydra/', '/apps/lotus/'];
+const routes = ['/', '/contact/', '/privacy/', '/apps/colorhop/', '/apps/colorhop/privacy/', '/apps/hydra/', '/apps/hydra/privacy/', '/apps/lotus/'];
 const pages = new Map();
 for (const route of routes) {
   for (const locale of ['tr', 'en']) {
@@ -84,5 +84,29 @@ test('ColorHop routes render the real page, privacy policy and all image assets'
       await access(new URL(`../dist${src}`, import.meta.url));
     }
     assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/colorhop\/icon.webp"/);
+  }
+});
+
+test('Hydra uses its real logo, translated product page, and a separate privacy policy', async () => {
+  for (const locale of ['tr', 'en']) {
+    const html = pages.get(localizedPath('/apps/hydra/', locale));
+    assert.match(html, /id="how-it-works"/);
+    assert.match(html, /id="ch-gallery"/);
+    assert.match(html, /src="\/apps\/hydra\/home.webp"/);
+    assert.equal((html.match(/class="ch-shot"/g) ?? []).length, 4);
+    assert.match(html, /href="#how-it-works"/);
+    assert.ok(html.includes(`href="${localizedPath('/apps/hydra/privacy/', locale)}"`));
+    assert.doesNotMatch(html, /apps\.apple\.com|product-icon-visual|href=""/);
+    const policy = pages.get(localizedPath('/apps/hydra/privacy/', locale));
+    assert.match(policy, /Open-Meteo/);
+    assert.match(policy, /id="location"/);
+    assert.match(policy, /id="children"/);
+    assert.match(policy, /id="audience"/);
+    assert.match(policy, /id="health-limits"/);
+    assert.match(policy, locale === 'tr' ? /18 yaş ve üzerindeki yetişkinler/ : /adults aged 18 and over/);
+    assert.match(policy, locale === 'tr' ? /Türkiye ve Amerika Birleşik Devletleri/ : /Türkiye and the United States/);
+    assert.match(policy, locale === 'tr' ? /otomatik engelleyen bir mekanizma/ : /automatically blocks access/);
+    assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/hydra\/icon.png"/);
+    for (const [, src] of (html + policy).matchAll(/<img\b[^>]*src="([^"]+)"/g)) await access(new URL(`../dist${src}`, import.meta.url));
   }
 });

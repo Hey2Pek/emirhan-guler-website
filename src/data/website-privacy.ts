@@ -5,7 +5,7 @@ import { supportRetentionMonths, type PrivacyDocument } from './privacy';
 export const websitePrivacy = {
   tr: {
     title: 'Site gizlilik bildirimi', updated: 'Son güncelleme: 10 Ekim 2026', back: 'Ana sayfaya dön', contents: 'Bu sayfada',
-    intro: 'Bu bildirim emirhan-guler.com ziyaretlerini, iletişim formunu ve bu site üzerinden başlayan yazışmaları kapsar. ColorHop oyununa ait gizlilik politikası uygulamanın kendi sayfasında ayrıca bulunur.',
+    intro: 'Bu bildirim emirhan-guler.com ziyaretlerini, iletişim formunu ve bu site üzerinden başlayan yazışmaları kapsar. ColorHop ve Hydra’nın uygulama içi veri işlemleri bu bildirimin kapsamında değildir; her uygulamanın gizlilik politikası kendi tanıtım sayfasında ayrıca bulunur.',
     sections: [
       { id: 'controller', title: 'Sorumlu ve iletişim', paragraphs: [
         `Site, Türkiye’de bulunan ${profile.name} tarafından işletilir. Site kapsamında yürüttüğü kişisel veri işlemlerinin sorumlusu ${profile.name}’dir. Gizlilik soruları ve hak talepleri için ${profile.email} adresine yazabilirsin.`,
@@ -46,7 +46,7 @@ export const websitePrivacy = {
   },
   en: {
     title: 'Website privacy notice', updated: 'Last updated: October 10, 2026', back: 'Back to home', contents: 'On this page',
-    intro: 'This notice covers visits to emirhan-guler.com, its contact form, and correspondence started through this website. ColorHop has a separate privacy policy on its application page.',
+    intro: 'This notice covers visits to emirhan-guler.com, its contact form, and correspondence started through this website. It does not cover data processing inside ColorHop or Hydra; each app has a separate privacy policy linked from its product page.',
     sections: [
       { id: 'controller', title: 'Controller and contact', paragraphs: [
         `The website is operated by ${profile.name}, based in Türkiye. ${profile.name} is responsible for the personal data processing he carries out through this website. Send privacy questions and rights requests to ${profile.email}.`,
