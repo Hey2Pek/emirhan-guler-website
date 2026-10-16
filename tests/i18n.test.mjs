@@ -103,9 +103,13 @@ test('Hydra uses its real logo, translated product page, and a separate privacy 
     assert.match(policy, /id="children"/);
     assert.match(policy, /id="audience"/);
     assert.match(policy, /id="health-limits"/);
-    assert.match(policy, locale === 'tr' ? /18 yaş ve üzerindeki yetişkinler/ : /adults aged 18 and over/);
-    assert.match(policy, locale === 'tr' ? /Türkiye ve Amerika Birleşik Devletleri/ : /Türkiye and the United States/);
-    assert.match(policy, locale === 'tr' ? /otomatik engelleyen bir mekanizma/ : /automatically blocks access/);
+    assert.match(policy, locale === 'tr' ? /Yaş, cinsiyet, isteğe bağlı kilo ve boy/ : /Age, gender, optional weight and height/);
+    assert.match(policy, locale === 'tr' ? /şehir araması/ : /city search/);
+    assert.match(policy, locale === 'tr' ? /90 gün/ : /90 days/);
+    assert.match(policy, locale === 'tr' ? /değiştirilebilir bir başlangıç su hedefi/ : /changeable starting water estimate/);
+    assert.doesNotMatch(policy, /18 yaş ve üzerindeki yetişkinler|adults aged 18 and over|Türkiye ve Amerika Birleşik Devletleri|Türkiye and the United States|does not request age|yaş bilgisi istemez/);
+    assert.match(html, /Android/);
+    assert.doesNotMatch(html, /tahmini ek sıvı|additional fluid estimate|İçecek ve egzersiz kayıtlarını|Keep drink and workout entries/);
     assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/hydra\/icon.png"/);
     for (const [, src] of (html + policy).matchAll(/<img\b[^>]*src="([^"]+)"/g)) await access(new URL(`../dist${src}`, import.meta.url));
   }

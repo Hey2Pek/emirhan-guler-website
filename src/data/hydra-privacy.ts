@@ -11,10 +11,10 @@ const links = [
 export const hydraPrivacy = {
   tr: {
     title: 'Hydra Gizlilik Politikası',
-    updated: 'Son güncelleme: 10 Ekim 2026',
+    updated: 'Son güncelleme: 16 Ekim 2026',
     back: 'Hydra’ya dön',
     contents: 'Bu sayfada',
-    intro: 'Bu politika, Hydra su içme hatırlatıcısının kişisel verileri nasıl kullandığını açıklar. Hydra hesap açmadan çalışır; profil ve içecek kayıtları uygulama depolamasında cihazınızda tutulur. İsteğe bağlı konum ve hava durumu özellikleri ise aşağıda açıklanan harici hizmetleri kullanır. Web sitesinin ayrı bir gizlilik politikası vardır.',
+    intro: 'Bu politika, Hydra su takip ve hatırlatma uygulamasının kişisel verileri nasıl kullandığını açıklar. Hydra hesap açmadan çalışır; su ve egzersiz kayıtları ile tercihleriniz cihazınızın uygulama depolamasında tutulur. İsteğe bağlı konum ve hava bilgisi aşağıda açıklanan harici hizmetleri kullanır. Web sitesinin ayrı bir gizlilik politikası vardır.',
     sections: [
       {
         id: 'controller', title: 'Geliştirici ve iletişim',
@@ -26,32 +26,32 @@ export const hydraPrivacy = {
       {
         id: 'audience', title: 'Hedef kitle ve ilk yayın kapsamı',
         paragraphs: [
-          'Hydra, 18 yaş ve üzerindeki yetişkinlerin günlük su içme alışkanlıklarını takip etmesi için tasarlanmıştır; 18 yaş altındaki kişilere yönelik bir hizmet değildir. İlk mağaza yayını Türkiye ve Amerika Birleşik Devletleri için planlanmaktadır. Güncel indirilebilirlik, ilgili uygulama mağazasındaki ülke ve bölge ayarlarına bağlıdır; bu politika tek başına bir konum veya erişim engeli uygulamaz.',
-          'Mağazanın içerik yaş derecelendirmesi, Hydra’nın hedef kullanıcı yaşından ayrıdır. Örneğin mağazada 9+ görünmesi, su hedefi hesaplamalarının çocuklar için doğrulandığı veya çocuk kullanımına uygun olduğu anlamına gelmez.',
+          'Hydra genel su içme alışkanlığı takibi sunar. Güncel indirilebilirlik, ilgili uygulama mağazasındaki ülke ve bölge ayarlarına bağlıdır; bu politika tek başına bir konum veya yaş engeli uygulamaz.',
+          'Mağaza içerik yaş derecelendirmesi tıbbi uygunluk onayı değildir. Çocukların su hedefi ebeveyn ve uygun sağlık uzmanıyla belirlenmelidir; Hydra çocuklara özel tıbbi ihtiyaç hesabı yapmaz.',
         ],
       },
       {
         id: 'local-data', title: 'Cihazda tutulan profil ve kayıtlar',
         paragraphs: [
-          'Girdiğiniz yaş, cinsiyet, kilo, boy, günlük aktivite, egzersiz süresi, terleme düzeyi, kafein ve alkol tercihleri, uyanma ve uyuma saatleri ile şehir bilgisi profilinizde cihazda tutulur. Bu alanların tümü her hedef hesaplamasında kullanılmaz; mevcut baz su hedefi yetişkinlere yönelik bir tahmindir ve yaşa göre çocuklara özel hesaplama yapmaz. İçecek türü ve miktarı, su içme zamanları, egzersiz türü, süre, yoğunluk ve isteğe bağlı mesafe veya tempo gibi bilgiler; hedefler, günlük geçmiş ve seri bilgileriyle birlikte cihazda tutulur.',
-          'Özel bardaklar, hatırlatıcı ve odak modu ayarları, dil tercihi, son konum ve hava durumu uyarlaması için gereken kayıtlar da yerel olarak saklanır. Bu bilgiler sağlık ve günlük yaşamınız hakkında çıkarım yapılmasına imkân verebilir; paylaşırken dikkatli olun.',
+          'Yaş, cinsiyet, isteğe bağlı kilo ve boy, günlük aktivite seçimi, hesaplanan veya seçtiğiniz su hedefi, su miktarları ve zamanları, egzersiz türü, süre, yoğunluk ve isteğe bağlı mesafe veya tempo; günlük geçmiş ve seri bilgileriyle birlikte cihazda tutulur. Profil bilgileri cihazda, değiştirilebilir bir başlangıç hedefi tahmin etmek için kullanılır. Önceki sürümlerden kalan içecek kayıtları sıfırlayana kadar yerel depoda korunabilir; diğer içecekler su hedefine sayılmaz.',
+          'Hatırlatma ve odak modu ayarları, uyanma/uyuma saatleri, dil tercihi, isteğe bağlı son konum ve hava bilgisi yerel saklanır. Egzersiz tahminini onaylayarak bugünün hedefine eklediğiniz miktar da egzersiz kaydıyla cihazda tutulur; kaydı silmek artışı geri alır. Önceki özel bardak tercihleri de korunabilir. Bu bilgiler sağlık ve günlük yaşamınız hakkında çıkarımlara imkân verebilir; paylaşırken dikkatli olun.',
           'Mevcut Hydra sürümünde bu profil ve günlük kayıtlarını alan bir geliştirici sunucusu, kullanıcı hesabı, reklam ağı veya uygulama içi analiz hizmeti yoktur. Profiliniz ve içecek ya da egzersiz geçmişiniz hava durumu isteğine eklenmez. Temel kayıt özellikleri internet bağlantısı olmadan çalışabilir.',
         ],
       },
       {
         id: 'location', title: 'İsteğe bağlı konum ve hava durumu',
         paragraphs: [
-          'Konum uyarlamasını açarsanız Hydra, sistem izniyle cihazın mevcut veya yakın zamanda bilinen konumunu alabilir ve şehrinizi bulmak için işletim sisteminin ters adres çözümleme hizmetini kullanabilir. Konum izni vermeden şehir seçebilir veya hava durumu uyarlamasını kullanmayabilirsiniz.',
-          'Hava tahmini için Open-Meteo’ya enlem ve boylam gönderilir. Mevcut istekler koordinatları dört ondalık basamakla iletir; bu nedenle yalnızca şehir adının ya da anonim bir bölgenin paylaşıldığı varsayılmamalıdır. Şehri elle ararsanız arama metni Open-Meteo’nun şehir arama hizmetine gönderilir.',
-          'Ağ bağlantısı sırasında sağlayıcı IP adresi ve teknik istek bilgilerini de görebilir. Open-Meteo; sıcaklık, hissedilen sıcaklık ve bağıl nem değerlerini döndürür. Hydra bunları günlük hedef için bir tahmin girdisi olarak kullanır. Sağlayıcının işleme ve saklama koşulları aşağıdaki bağlantıda yer alır; geliştirici bu hizmetin kayıtlarını yönetmez.',
+          'İsteğe bağlı hava bilgisini açarsanız Hydra, uygulama kullanılırken sistem izniyle mevcut veya yakın zamanda bilinen konumu alabilir ve şehrinizi bulmak için işletim sisteminin ters adres çözümleme hizmetini kullanabilir. Konum izni yerine şehri elle seçebilirsiniz; yazdığınız şehir araması Open-Meteo adres çözümleme hizmetine gönderilir. Konum veya şehir seçmeden de temel su takibini kullanabilirsiniz.',
+          'Open-Meteo hava isteğine iki ondalık basamağa yuvarlanmış enlem ve boylam gönderilir; cihazda saklanan son konum üç ondalık basamağa yuvarlanır. Bu yine konum verisidir; anonim olduğu veya yalnızca şehir adı paylaşıldığı varsayılmamalıdır.',
+          'Sağlayıcı IP adresi ve teknik istek bilgilerini görebilir. Open-Meteo sıcaklık, hissedilen sıcaklık ve bağıl nem döndürür. Hydra bunları bilgilendirme ve sıcak hava uyarısı için kullanır; hedefe otomatik mililitre eklemez. Open-Meteo’nun mevcut politikasına göre koordinat içerebilen sunucu günlükleri 90 gün sonra silinir; geliştirici bu kayıtları yönetmez.',
           'Şehir çözümlemesinde kullanılan platform hizmetleri de konum verisini kendi koşulları kapsamında işleyebilir. Konum ve hava durumu özelliğini uygulama ayarlarından kapatabilir; sistem konum iznini cihaz ayarlarından geri alabilirsiniz.',
         ],
       },
       {
         id: 'background', title: 'Arka planda seyahat algılama',
         paragraphs: [
-          'Otomatik seyahat algılama ayrı, isteğe bağlı bir özelliktir ve desteklenen cihazlarda arka plan konum izni gerektirir. Etkinleştirildiğinde uygulama, kayıtlı bölgeden çıkış gibi sistem olayları ve sistemin izin verdiği arka plan kontrolleriyle yer değişikliğini değerlendirebilir; yeni konumun hava durumunu alarak günün kalanına ilişkin tahmini güncelleyebilir.',
-          'Bu özellik sürekli bir rota veya egzersiz GPS kaydı oluşturmak için tasarlanmamıştır. Kontrollerin zamanı ve çalışması işletim sistemine bağlıdır. Özelliği uygulamadan kapatabilir ve arka plan konum iznini sistem ayarlarından kaldırabilirsiniz. Kapattığınızda seyahat algılama için kayıtlı arka plan görevleri durdurulur.',
+          'Yeni sürüm arka plan konumu, otomatik seyahat algılama veya rota/egzersiz GPS kaydı kullanmaz. Önceki sürümün kayıtlı seyahat algılama görevleri uygulama açıldığında durdurulur.',
+          'Önceden verilmiş sistem izinleri uygulama güncellemesiyle her zaman kaldırılmaz. Bunları cihaz ayarlarından geri alabilirsiniz.',
         ],
       },
       {
@@ -65,21 +65,22 @@ export const hydraPrivacy = {
         id: 'support', title: 'Destek mesajları, amaçlar ve hukuki dayanak',
         paragraphs: [
           'Bize e-posta gönderirseniz e-posta adresiniz, mesajınız ve eklediğiniz ekran görüntüsü veya diğer dosyalar destek talebini yanıtlamak için Gmail üzerinden işlenir. Profil veya sağlık bilgilerinizi göndermeniz zorunlu değildir; gerekli olmayan bilgileri ve ekran görüntülerindeki kişisel ayrıntıları paylaşmamanızı öneririz.',
-          'Yerel profil ve kayıtların kullanım amacı seçtiğiniz su takibi ve hedef tahmini özelliklerini sunmaktır. Konum özellikleri seçiminize ve sistem izinlerine bağlıdır. Destek yazışmalarında, uygulanabilir hukuka göre, talebinize yanıt verilmesi ve hizmetin güvenliğinin sağlanmasına yönelik meşru menfaatler; zorunlu durumlarda hukuki yükümlülükler esas alınır. Kanunun ayrıca rıza gerektirdiği bir işlem için gerekli rıza ayrı olarak alınmalıdır; bu politikayı okumak veya bir işletim sistemi izni vermek her durumda bu rızanın yerine geçmez.',
+          'Yerel kayıtların kullanım amacı seçtiğiniz su takibi, kişisel alışkanlık hedefi ve hatırlatma özelliklerini sunmaktır. Konum özellikleri seçiminize ve sistem izinlerine bağlıdır. Destek yazışmalarında, uygulanabilir hukuka göre, talebinize yanıt verilmesi ve hizmetin güvenliğinin sağlanmasına yönelik meşru menfaatler; zorunlu durumlarda hukuki yükümlülükler esas alınır. Kanunun ayrıca rıza gerektirdiği bir işlem için gerekli rıza ayrı olarak alınmalıdır; bu politikayı okumak veya bir işletim sistemi izni vermek her durumda bu rızanın yerine geçmez.',
           'Mevcut sürümde kişisel verilerin satılması, hedefli reklam için paylaşılması veya profil kayıtlarının pazarlama amacıyla geliştiriciye aktarılması söz konusu değildir. Kanunen zorunlu bir talep söz konusu olursa yalnızca geliştiricinin elinde bulunan ilgili destek kayıtları, gerekli kapsamda yetkili mercilere açıklanabilir.',
         ],
       },
       {
         id: 'providers', title: 'Hizmet sağlayıcılar ve uluslararası işleme',
         paragraphs: [
-          'Open-Meteo hava durumu ve şehir araması; platform konum hizmetleri şehir çözümleme; Gmail ise sizin başlattığınız destek yazışmaları için kullanılır. Bu sağlayıcılar bulunduğunuz ülkeden farklı ülkelerde veri işleyebilir. Sağlayıcı politikaları aşağıda bağlantılanmıştır.',
+          'Open-Meteo hava bilgisi; platform konum hizmetleri şehir çözümleme; Gmail ise sizin başlattığınız destek yazışmaları için kullanılır. Bu sağlayıcılar bulunduğunuz ülkeden farklı ülkelerde veri işleyebilir. Sağlayıcı politikaları aşağıda bağlantılanmıştır.',
           'Geliştiriciye gönderilmeyen yerel profil ve günlük kayıtları geliştirici tarafından bu sağlayıcılara aktarılmaz. Ancak izin verdiğiniz konum isteği ve kendiniz gönderdiğiniz destek mesajı yukarıda belirtilen alıcılara ulaşır. Cihazınızın yedekleme veya eşitleme özellikleri uygulama verilerini cihaz ya da bulut yedeğine dahil edebilir; bunları işletim sistemi hesabınızdan yönetmeniz gerekir.',
         ],
       },
       {
         id: 'retention', title: 'Saklama, silme ve güvenlik',
         paragraphs: [
-          'Yerel bilgiler uygulama depolamasında, kullanımınıza ve silme işlemlerinize bağlı olarak tutulur. Uygulamadaki sıfırlama işlemi profil, günlük kayıtlar, hedef geçmişi ve konum/hava durumu kayıtlarını temizler. Ayrı saklanan dil tercihi kalabilir. Tüm yerel verileri temizlemek için cihazınızın uygulama verilerini silme seçeneklerini kullanabilirsiniz; uygulamayı kaldırmanın yedekler üzerindeki etkisi işletim sistemine bağlıdır.',
+          'Yerel bilgiler uygulama depolamasında, kullanımınıza ve silme işlemlerinize bağlı olarak tutulur. Ayarlar → Profili ve Verileri Sıfırla işlemi profil, günlük kayıtlar, hedef geçmişi ve konum/hava durumu kayıtlarını temizler. Ayrı saklanan dil tercihi kalabilir. Tüm yerel verileri temizlemek için cihazınızın uygulama verilerini silme seçeneklerini kullanabilirsiniz; uygulamayı kaldırmanın yedekler üzerindeki etkisi işletim sistemine bağlıdır.',
+          'Günlük geçmiş son 30 kayıtlı günü saklar; bu 30 takvim günü değildir, seyrek kullanımda daha eski günler korunabilir. Seri özetleri ve tercihler sıfırlayana kadar daha uzun süre kalabilir.',
           'Sistem izinleri ve daha önce oluşturulmuş cihaz veya bulut yedekleri uygulama içi sıfırlamayla kendiliğinden kaldırılmaz. Destek yazışmaları, daha uzun saklama gerektiren bir hukuki yükümlülük veya uyuşmazlık olmadıkça, talep kapandıktan sonra en fazla ' + supportRetentionMonths + ' ay saklanır. Harici sağlayıcılar kendi saklama sürelerini belirler.',
           'Ağ istekleri HTTPS kullanır. Yerel kayıtlar işletim sisteminin uygulama depolamasında tutulur; Hydra ayrıca şifrelenmiş bir sağlık verisi kasası sunmaz. Cihaz erişimini ve kilit ekranı bildirimlerini korumanız önemlidir. Hiçbir depolama veya aktarım yöntemi mutlak güvenlik garantisi vermez.',
         ],
@@ -87,7 +88,7 @@ export const hydraPrivacy = {
       {
         id: 'rights', title: 'Seçimleriniz ve haklarınız',
         paragraphs: [
-          'Konum, arka plan konumu ve bildirim izinlerini geri alabilir; ayarları değiştirebilir; yerel kayıtları sıfırlayabilirsiniz. İzinleri kapatmak temel su kaydını kullanmanıza engel değildir. Bu değişiklikler daha önce hukuka uygun yapılan işlemleri geriye dönük olarak ortadan kaldırmaz.',
+          'Konum ve bildirim izinlerini geri alabilir; ayarları değiştirebilir; yerel kayıtları sıfırlayabilirsiniz. İzinleri kapatmak temel su kaydını kullanmanıza engel değildir. Bu değişiklikler daha önce hukuka uygun yapılan işlemleri geriye dönük olarak ortadan kaldırmaz.',
           'Bulunduğunuz yere ve uygulanabilir hukuka göre verilerinize erişme, bilgi isteme, düzeltme, silme, işlemeyi sınırlandırma, itiraz, taşınabilirlik, rızayı geri çekme ve yetkili veri koruma kurumuna başvurma haklarınız olabilir. Türkiye’de KVKK kapsamındaki haklarınız da saklıdır. Hak kullanımı nedeniyle ayrımcılık yapılmaz.',
           'Talepleriniz için ' + profile.email + ' adresine başvurabilirsiniz. Yalnızca kimliğinizi ve talebinizi doğrulamak için gerekli bilgileri isteriz ve uygulanabilir yasal süreler içinde yanıtlarız. Geliştirici yerel profil kayıtlarını uzaktan göremez, düzeltemez veya silemez; bu kayıtların yönetimi cihazınız üzerinden yapılır. Sağlayıcının kendi kayıtlarına ilişkin talepler için ilgili sağlayıcıya da başvurmanız gerekebilir.',
         ],
@@ -95,7 +96,7 @@ export const hydraPrivacy = {
       {
         id: 'children', title: '18 yaş altı kullanıcılar ve çocuk gizliliği',
         paragraphs: [
-          'Mevcut sürümde profil yaşı kullanıcı tarafından girilir; doğrulanmış yaş kontrolü, 18 yaş altı erişimini otomatik engelleyen bir mekanizma veya doğrulanabilir ebeveyn onayı akışı yoktur. Yalnızca bu politikada bir yaş sınırı belirtilmesi, teknik yaş doğrulaması veya hukuken gerekli ebeveyn onayı anlamına gelmez. Hydra çocuklara yönelik olarak pazarlanmaz.',
+          'Profilde kullanıcının bildirdiği yaş alınır; doğrulanmış yaş kontrolü veya doğrulanabilir ebeveyn onayı akışı yoktur. Yaş bilgisi cihazda kalır ve 18 yaş altına yetişkin başlangıç hesabı uygulanmaz. Mağaza yaş derecelendirmesi teknik yaş doğrulaması veya hukuken gerekli ebeveyn onayı yerine geçmez. Hydra çocuklara yönelik olarak pazarlanmaz. Çocukların hedefi ebeveyn ve uygun sağlık uzmanıyla belirlenmelidir.',
           'Bir çocuğun kişisel bilgilerinin geliştiriciye ulaştığını düşünüyorsanız ' + profile.email + ' adresine yazın. Talebi inceleyerek elimizdeki gerekli olmayan çocuk bilgilerini silmek ve gerekiyorsa diğer koruyucu işlemleri gerçekleştirmek için uygulanabilir hukuka göre hareket ederiz. Geliştirici, cihazda kalan profil veya günlük kayıtlarına uzaktan erişemez.',
           'Bir ebeveyn veya yasal temsilci, çocuğun paylaştığı bir destek mesajı hakkında bizimle iletişime geçebilir; cihazdaki kayıtları yerel silme seçenekleriyle kaldırabilir ve izinleri sistemden kapatabilir. Çocuğun konum veya sağlıkla ilgili bilgilerini gereksiz yere e-postayla göndermeyin. Uygulanabilir çocuk gizliliği kurallarının gerektirdiği hak ve korumalar saklıdır.',
         ],
@@ -103,7 +104,8 @@ export const hydraPrivacy = {
       {
         id: 'health-limits', title: 'Sağlık ve su hedefi tahminlerinin sınırları',
         paragraphs: [
-          'Hydra genel yaşam alışkanlığı takibi sunar; tıbbi bir cihaz, teşhis veya tedavi hizmeti değildir. Günlük su hedefleri ile hava durumu ve egzersiz eklemeleri tahmindir; kişiye özel tıbbi sıvı ihtiyacını veya güvenli içme miktarını belirlemez. Hedefler çocuklar için doğrulanmış öneriler değildir.',
+          'Uygun profillerde egzersiz süresi ve tempo/yoğunluğundan isteğe bağlı bir hedef artışı da tahmin edilir. Seçenek başlangıçta kapalıdır; yalnızca onayladığınızda bugünün hedefine eklenir. Bu da klinik olarak doğrulanmış bir ihtiyaç hesabı değildir ve sıvı kısıtlaması olan kullanıcılar tarafından eklenmemelidir.',
+          'Hydra genel alışkanlık takibi sunar; tıbbi cihaz, teşhis veya tedavi hizmeti değildir. Uygun yetişkin profillerinde profil ve günlük aktivite bilgileriyle değiştirilebilir bir başlangıç su hedefi tahmin edilir; kullanıcı kendi hedefini de seçebilir. Bu hesap kişisel tıbbi sıvı ihtiyacını veya güvenli içme miktarını belirleyen, klinik olarak doğrulanmış bir yöntem değildir. Hava ve egzersiz kısa öneriler sunar; hedefe otomatik kesin bir su miktarı eklenmez. 18 yaş altı, gebelik veya emzirme bildirilen profillerde yetişkin hesabı kullanılmaz; uygun hedef sağlık uzmanıyla belirlenmelidir.',
           'Bir sağlık uzmanının size verdiği sıvı önerisi veya kısıtlaması uygulama hedefinden önceliklidir. Böbrek veya kalp hastalığınız, sıvı kısıtlamanız, gebelik ya da emzirme gibi özel bir durumunuz varsa veya sıvı dengenizi etkileyen ilaçlar kullanıyorsanız uygulama hedefine dayanarak sıvı tüketiminizi değiştirmeden önce sağlık uzmanınıza danışın.',
         ],
       },
@@ -118,10 +120,10 @@ export const hydraPrivacy = {
   },
   en: {
     title: 'Hydra Privacy Policy',
-    updated: 'Last updated: October 10, 2026',
+    updated: 'Last updated: October 16, 2026',
     back: 'Back to Hydra',
     contents: 'On this page',
-    intro: 'This policy explains how the Hydra water reminder uses personal information. Hydra works without an account; profile and drink records are kept in app storage on your device. Optional location and weather features use the external services described below. The website has its own privacy policy.',
+    intro: 'This policy explains how the Hydra water tracker and reminder uses personal information. Hydra works without an account; water and exercise records and preferences stay in app storage on your device. Optional location and weather information uses the external services described below. The website has its own privacy policy.',
     sections: [
       {
         id: 'controller', title: 'Developer and contact',
@@ -133,32 +135,32 @@ export const hydraPrivacy = {
       {
         id: 'audience', title: 'Intended audience and initial availability',
         paragraphs: [
-          'Hydra is designed for adults aged 18 and over to track everyday drinking habits; it is not a service intended for people under 18. Initial app-store distribution is planned for Türkiye and the United States. Current download availability depends on the country and region settings in the relevant app store; this policy does not itself enforce a location or access restriction.',
-          'An app store’s content age rating is separate from Hydra’s intended user age. For example, a 9+ store rating does not mean that water-goal calculations have been validated for children or are suitable for children’s use.',
+          'Hydra provides general water-drinking habit tracking. Current availability depends on country and region settings in the relevant app store; this policy does not itself enforce a location or age restriction.',
+          'A store content age rating is not medical suitability approval. Children’s goals should be chosen with a parent and an appropriate healthcare professional; Hydra does not calculate children’s individual medical needs.',
         ],
       },
       {
         id: 'local-data', title: 'Profile and records on your device',
         paragraphs: [
-          'Your age, gender, weight, height, everyday activity, exercise duration, sweating level, caffeine and alcohol preferences, waking and sleeping times, and city are kept in your on-device profile. Not all fields are used in every goal calculation; the current baseline water goal is an estimate intended for adults and does not perform age-specific calculations for children. Drink types and amounts, drinking times, exercise type, duration, intensity and optional distance or pace are kept on your device alongside goals, daily history and streaks.',
-          'Custom cups, reminder and focus-mode settings, language preference, last location and records needed for weather adjustments are also stored locally. These details may reveal information about your health and everyday life; take care when sharing them.',
+          'Age, gender, optional weight and height, daily activity choice, your calculated or chosen water goal, water amounts and times, exercise type, duration, intensity and optional distance or pace stay on your device with daily history and streaks. Profile details are used on-device to estimate a changeable starting goal. Older drink records may remain locally until reset; other drinks do not count toward water goals.',
+          'Reminder and focus-mode settings, waking/sleeping times, language preference and optional last location/weather information stay locally. An exercise estimate you confirm as an increase to today’s goal is also stored on-device with the workout; deleting the entry removes the increase. Older custom-cup preferences may also remain. These details may reveal health and lifestyle information; take care when sharing them.',
           'The current Hydra version has no developer backend receiving these profile or daily records, no user account, no advertising network and no in-app analytics service. Your profile and drink or exercise history are not included in weather requests. Basic logging can work without an internet connection.',
         ],
       },
       {
         id: 'location', title: 'Optional location and weather',
         paragraphs: [
-          'When you enable location adaptation, Hydra may obtain your current or recently known device location with system permission and use the operating system’s reverse-geocoding service to identify your city. You can select a city without granting location access, or use the app without weather adaptation.',
-          'Latitude and longitude are sent to Open-Meteo for a weather forecast. Current requests transmit coordinates to four decimal places; do not assume that only a city name or anonymous region is shared. If you search for a city manually, your search text is sent to Open-Meteo’s city-search service.',
-          'The provider can also receive your IP address and technical request information when a connection is made. Open-Meteo returns temperature, apparent temperature and relative humidity. Hydra uses these as inputs to an estimated daily goal. The provider’s processing and retention terms are linked below; the developer does not manage that service’s logs.',
+          'If you enable optional weather information, Hydra may obtain your current or recently known location with system permission while using the app and use operating-system reverse geocoding to identify your city. You can choose a city manually instead of granting location permission; the city search you enter is sent to Open-Meteo’s geocoding service. Basic water tracking works without location or a selected city.',
+          'Open-Meteo weather requests receive latitude/longitude rounded to two decimal places; the last location stored on-device uses three decimal places. This is still location data; do not assume it is anonymous or that only a city name is shared.',
+          'The provider can see your IP address and technical request information. Open-Meteo returns temperature, apparent temperature and relative humidity for information and hot-weather advice; Hydra does not automatically add millilitres to your goal. Open-Meteo’s current policy deletes server logs, which may contain coordinates, after 90 days; the developer does not manage those logs.',
           'Platform services used to resolve a city may also process location under their own terms. You can turn off location and weather adaptation in the app and revoke system location permission in device settings.',
         ],
       },
       {
         id: 'background', title: 'Background travel detection',
         paragraphs: [
-          'Automatic travel detection is a separate, optional feature requiring background location permission on supported devices. When enabled, the app can assess a location change through system events such as leaving a registered region and background checks allowed by the system. It may request weather for the new location to update the estimate for the remaining part of the day.',
-          'This feature is not designed to create a continuous route or exercise GPS record. The timing and availability of checks depend on the operating system. You can disable the feature in the app and revoke background location permission in system settings. Disabling it stops registered background tasks used for travel detection.',
+          'The new version does not use background location, automatic travel detection or route/exercise GPS tracking. Registered travel-detection tasks from older versions are stopped when the app opens.',
+          'Previously granted system permissions are not necessarily removed by an app update. You can revoke them in device settings.',
         ],
       },
       {
@@ -172,21 +174,22 @@ export const hydraPrivacy = {
         id: 'support', title: 'Support, purposes and legal grounds',
         paragraphs: [
           'If you email us, your email address, message and any screenshots or other attachments you choose to send are processed through Gmail to answer your request. You do not need to send your profile or health information; please avoid sending unnecessary details or personal information visible in screenshots.',
-          'Local profile and records are used to provide the water tracking and goal-estimation features you select. Location features depend on your choice and system permissions. For support correspondence, where applicable, the legal grounds are legitimate interests in responding to your request and maintaining service security, or a legal obligation where required. Where the law requires separate consent for processing, that consent must be obtained separately; reading this policy or granting an operating-system permission does not necessarily replace it.',
+          'Local records provide your selected water tracking, habit goal and reminder features. Location features depend on your choice and system permissions. For support correspondence, where applicable, the legal grounds are legitimate interests in responding to your request and maintaining service security, or a legal obligation where required. Where the law requires separate consent for processing, that consent must be obtained separately; reading this policy or granting an operating-system permission does not necessarily replace it.',
           'The current version does not sell personal information, share it for targeted advertising, or transmit profile records to the developer for marketing. If legally required, relevant support records actually held by the developer may be disclosed to competent authorities to the necessary extent.',
         ],
       },
       {
         id: 'providers', title: 'Providers and international processing',
         paragraphs: [
-          'Open-Meteo is used for weather and city searches, platform location services for city resolution, and Gmail for support correspondence you initiate. These providers may process information in countries other than yours. Their policies are linked below.',
+          'Open-Meteo is used for weather, platform location services for city resolution, and Gmail for support correspondence you initiate. These providers may process information in countries other than yours. Their policies are linked below.',
           'Local profile and daily records not received by the developer are not transferred by the developer to these providers. However, permitted location requests and support messages you send reach the recipients described above. Device backup or synchronisation features may include app data in device or cloud backups; manage these through your operating-system account.',
         ],
       },
       {
         id: 'retention', title: 'Retention, deletion and security',
         paragraphs: [
-          'Local information remains in app storage according to your use and deletion actions. The app’s reset function clears the profile, daily records, goal history and location/weather records. The separately stored language preference may remain. To clear all local data, use your device’s app-data deletion options; the effect of uninstalling on backups depends on the operating system.',
+          'Local information remains in app storage according to your use and deletion actions. Settings → Reset profile and data clears the profile, daily records, goal history and location/weather records. The separately stored language preference may remain. To clear all local data, use your device’s app-data deletion options; the effect of uninstalling on backups depends on the operating system.',
+          'Daily history retains the last 30 recorded days, not 30 calendar days; older dates may remain with infrequent use. Streak summaries and preferences may remain longer until reset.',
           'System permissions and previously created device or cloud backups are not automatically removed by an in-app reset. Support correspondence is kept for up to ' + supportRetentionMonths + ' months after a request is closed, unless a legal obligation or dispute requires longer retention. External providers set their own retention periods.',
           'Network requests use HTTPS. Local records are held in operating-system app storage; Hydra does not provide a separately encrypted health-data vault. Protect device access and lock-screen notifications. No storage or transmission method can guarantee absolute security.',
         ],
@@ -194,7 +197,7 @@ export const hydraPrivacy = {
       {
         id: 'rights', title: 'Your choices and rights',
         paragraphs: [
-          'You can revoke location, background-location and notification permissions, change settings, and reset local records. Disabling permissions does not prevent basic water logging. Changes do not retroactively undo processing that was lawful before the change.',
+          'You can revoke location and notification permissions, change settings, and reset local records. Disabling permissions does not prevent basic water logging. Changes do not retroactively undo processing that was lawful before the change.',
           'Depending on your location and applicable law, you may have rights to access, information, correction, deletion, restriction, objection, portability, withdrawal of consent and complaints to a competent data-protection authority. Rights under Türkiye’s KVKK also remain available where applicable. You will not be discriminated against for exercising your rights.',
           'Contact ' + profile.email + ' to make a request. We ask only for information necessary to verify your identity and request, and respond within applicable legal deadlines. The developer cannot remotely view, correct or delete your local profile records; those are managed on your device. For a provider’s own records, you may also need to contact that provider.',
         ],
@@ -202,7 +205,7 @@ export const hydraPrivacy = {
       {
         id: 'children', title: 'Users under 18 and children’s privacy',
         paragraphs: [
-          'In the current version, profile age is entered by the user; there is no verified age check, mechanism that automatically blocks access for users under 18, or verifiable parental-consent flow. Stating an age limit in this policy alone is not technical age verification or legally required parental consent. Hydra is not marketed to children.',
+          'The profile asks for self-reported age; there is no verified age check or verifiable parental-consent flow. Age stays on-device and the adult starting calculation is not applied to users under 18. Store age ratings do not replace technical age verification or legally required parental consent. Hydra is not marketed to children. Children’s goals should be chosen with a parent and an appropriate healthcare professional.',
           'If you believe a child’s personal information has reached the developer, contact ' + profile.email + '. We will review the request and act under applicable law to delete unnecessary children’s information we hold and take other protective steps where required. The developer cannot remotely access profile or daily records that remain on the device.',
           'A parent or legal guardian can contact us about a support message shared by a child, remove on-device records using local deletion options, and disable permissions in system settings. Please do not email a child’s location or health-related information unnecessarily. Rights and protections required by applicable children’s privacy laws remain unaffected.',
         ],
@@ -210,7 +213,8 @@ export const hydraPrivacy = {
       {
         id: 'health-limits', title: 'Health and water-goal estimation limits',
         paragraphs: [
-          'Hydra provides general lifestyle tracking; it is not a medical device or a diagnosis or treatment service. Daily water goals and weather or exercise adjustments are estimates; they do not determine your individual medical fluid needs or a safe amount to drink. Goals are not validated recommendations for children.',
+          'Eligible profiles may also receive an optional goal-increase estimate based on exercise duration and pace/intensity. The option starts off; only your confirmation adds it to today’s goal. This is not a clinically validated needs calculation either and should not be added by users with fluid restrictions.',
+          'Hydra provides general habit tracking, not a medical device, diagnosis or treatment service. For eligible adult profiles, profile and everyday activity details produce a changeable starting water estimate; users can also choose their own goal. This is not a clinically validated method for determining individual medical fluid needs or a safe amount to drink. Weather and exercise provide short advice; no exact water quantity is automatically added to the goal. The adult calculation is not used for profiles reporting an age under 18, pregnancy or breastfeeding; an appropriate goal should be chosen with a healthcare professional.',
           'Fluid advice or restrictions given by a healthcare professional take priority over the app’s goals. If you have kidney or heart disease, a fluid restriction, a special circumstance such as pregnancy or breastfeeding, or take medicines affecting fluid balance, consult your healthcare professional before changing fluid intake based on an app goal.',
         ],
       },
