@@ -73,7 +73,15 @@ test('ColorHop routes render the real page, privacy policy and all image assets'
     const html = pages.get(appPath);
     assert.match(html, /class="ch-hero"/);
     assert.match(html, /src="\/apps\/colorhop\/home.webp"/);
-    assert.match(html, /src="\/apps\/colorhop\/gameplay.webp"/);
+    assert.equal((html.match(/class="ch-shot"/g) ?? []).length, 7);
+    for (const name of ['01-match', '02-guides', '03-challenge', '04-boosters', '05-skins', '06-worlds', '07-daily']) {
+      assert.ok(html.includes(`src="/apps/colorhop/${locale}/${name}.webp"`));
+      assert.ok(html.includes(`/apps/colorhop/${locale}/${name}-480.webp 480w`));
+      await access(new URL(`../dist/apps/colorhop/${locale}/${name}-480.webp`, import.meta.url));
+    }
+    const otherLocale = locale === 'tr' ? 'en' : 'tr';
+    assert.ok(!html.includes(`/apps/colorhop/${otherLocale}/`));
+    assert.doesNotMatch(html, /src="\/apps\/colorhop\/(layers|gameplay|journey|portals)\.webp"/);
     assert.ok(html.includes(`href="${localizedPath('/apps/colorhop/privacy/', locale)}"`));
     assert.match(html, /href="#how-to-play"/);
     assert.doesNotMatch(html, /href=""/);
@@ -92,8 +100,16 @@ test('Hydra uses its real logo, translated product page, and a separate privacy 
     const html = pages.get(localizedPath('/apps/hydra/', locale));
     assert.match(html, /id="how-it-works"/);
     assert.match(html, /id="ch-gallery"/);
-    assert.match(html, /src="\/apps\/hydra\/home.webp"/);
-    assert.equal((html.match(/class="ch-shot"/g) ?? []).length, 4);
+    assert.ok(html.includes(`src="/apps/hydra/${locale}/daily-water.webp"`));
+    assert.equal((html.match(/class="ch-shot"/g) ?? []).length, 6);
+    for (const name of ['daily-water', 'log-water', 'water-plan', 'workout', 'progress', 'badges']) {
+      assert.ok(html.includes(`src="/apps/hydra/${locale}/${name}.webp"`));
+      assert.ok(html.includes(`/apps/hydra/${locale}/${name}-480.webp 480w`));
+      await access(new URL(`../dist/apps/hydra/${locale}/${name}-480.webp`, import.meta.url));
+    }
+    const otherLocale = locale === 'tr' ? 'en' : 'tr';
+    assert.ok(!html.includes(`/apps/hydra/${otherLocale}/`));
+    assert.match(html, locale === 'tr' ? /Serini büyüt, rozetlerini kazan/ : /Build your streak\. Earn your badges\./);
     assert.match(html, /href="#how-it-works"/);
     assert.ok(html.includes(`href="${localizedPath('/apps/hydra/privacy/', locale)}"`));
     assert.doesNotMatch(html, /apps\.apple\.com|product-icon-visual|href=""/);

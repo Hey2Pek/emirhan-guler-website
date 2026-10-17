@@ -26,7 +26,7 @@ const howAnchor = t.howAnchor ?? 'how-to-play';
         </div>
       </div>
       <figure class:list={['ch-hero-visual', { 'product-icon-visual': t.heroKind === 'icon' }]}>
-        <img src={`${assetPath}/${t.heroFile ?? 'home.webp'}`} alt={t.heroAlt} width={t.heroWidth ?? (t.heroKind === 'icon' ? 1254 : 472)} height={t.heroHeight ?? (t.heroKind === 'icon' ? 1254 : 840)} fetchpriority="high" />
+        <img src={`${assetPath}/${t.heroFile ?? 'home.webp'}`} srcset={t.heroPreviewFile ? `${assetPath}/${t.heroPreviewFile} 480w, ${assetPath}/${t.heroFile} ${t.heroWidth}w` : undefined} sizes={t.heroPreviewFile ? '290px' : undefined} alt={t.heroAlt} width={t.heroWidth ?? (t.heroKind === 'icon' ? 1254 : 472)} height={t.heroHeight ?? (t.heroKind === 'icon' ? 1254 : 840)} fetchpriority="high" />
       </figure>
     </div>
   </section>
@@ -36,7 +36,7 @@ const howAnchor = t.howAnchor ?? 'how-to-play';
   </section>
   {t.shots.length > 0 && <section class="shell ch-section" aria-labelledby="ch-gallery">
     <div class="ch-section-heading"><p class="ch-eyebrow">{t.galleryLabel}</p><h2 id="ch-gallery">{t.galleryTitle}</h2><p>{t.galleryDescription}</p></div>
-    <div class="ch-gallery">{t.shots.map(shot => <figure class="ch-shot"><a class="ch-shot-link" href={`${assetPath}/${shot.file}`} target="_blank" rel="noopener noreferrer" aria-label={shot.alt}><img src={`${assetPath}/${shot.file}`} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" /></a><figcaption><h3>{shot.title}</h3><p>{shot.text}</p></figcaption></figure>)}</div>
+    <div class:list={['ch-gallery', { 'campaign-gallery': t.galleryKind === 'campaign' }]}>{t.shots.map(shot => <figure class="ch-shot"><a class="ch-shot-link" href={`${assetPath}/${shot.file}`} target="_blank" rel="noopener noreferrer" aria-label={shot.alt}><img src={`${assetPath}/${shot.file}`} srcset={shot.previewFile ? `${assetPath}/${shot.previewFile} 480w, ${assetPath}/${shot.file} ${shot.width}w` : undefined} sizes={shot.previewFile ? '(max-width: 767px) 290px, (max-width: 1023px) 42vw, 28vw' : undefined} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" /></a><figcaption><h3>{shot.title}</h3><p>{shot.text}</p></figcaption></figure>)}</div>
     <p class="ch-note">{t.screenshotsNote}</p>
   </section>}
   {t.features && <section class="shell ch-section" aria-labelledby="product-features"><div class="ch-section-heading"><p class="ch-eyebrow">{t.featuresLabel}</p><h2 id="product-features">{t.featuresTitle}</h2></div><div class="ch-steps product-features">{t.features.map(feature => <article class="ch-step"><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></section>}
@@ -63,6 +63,9 @@ const howAnchor = t.howAnchor ?? 'how-to-play';
   .ch-steps,.ch-gallery{display:grid;gap:24px}
   .ch-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ch-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .campaign-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .campaign-gallery .ch-shot-link{padding:0;overflow:hidden}
+  .campaign-gallery .ch-shot img{border-radius:0}
   .ch-step{padding:32px 24px;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:16px}
   .ch-step-number{display:block;font:300 32px/1 var(--font-display);color:var(--color-muted);margin-bottom:32px}
   h3{font:500 18px/1.4 var(--font-body);margin:0 0 12px;letter-spacing:0}
