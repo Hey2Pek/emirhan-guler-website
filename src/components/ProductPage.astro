@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Atmosphere from './Atmosphere.astro';
+import AppStoreBadge from './AppStoreBadge.astro';
 import type { ProductContent } from '../data/product';
 import { localizedPath, type Locale } from '../data/i18n';
 import type { AppContent } from '../data/apps';
@@ -10,6 +11,7 @@ const { app, locale, content: t } = Astro.props;
 const privacyPath = localizedPath(`/apps/${app.slug}/privacy/`, locale);
 const assetPath = `/apps/${app.slug}`;
 const howAnchor = t.howAnchor ?? 'how-to-play';
+const storeUrl = app.appStoreUrls?.[locale] ?? app.appStoreUrl;
 ---
 <Layout locale={locale} title={`${app.name} — Emirhan Güler`} description={t.description}>
   <section class="ch-hero" aria-labelledby="product-title">
@@ -20,9 +22,12 @@ const howAnchor = t.howAnchor ?? 'how-to-play';
         <p class="ch-eyebrow">{t.label}</p>
         <h1 id="product-title">{t.title}</h1>
         <p class="ch-lead">{t.description}</p>
-        <div class="ch-actions">
-          <a class="button-primary" href={app.appStoreUrl || `#${howAnchor}`}>{app.appStoreUrl ? t.store : t.discover}<span aria-hidden="true">↗</span></a>
-          <a class="button-outline" href={privacyPath}>{t.privacy}</a>
+        <div class:list={['ch-actions', { 'ch-hero-actions': storeUrl }]}>
+          <div class="ch-action-links">
+            <a class="button-primary" href={`#${howAnchor}`}>{t.discover}<span aria-hidden="true">↗</span></a>
+            <a class="button-outline" href={privacyPath}>{t.privacy}</a>
+          </div>
+          {storeUrl && <div class="ch-store-link"><AppStoreBadge href={storeUrl} locale={locale} /></div>}
         </div>
       </div>
       <figure class:list={['ch-hero-visual', { 'product-icon-visual': t.heroKind === 'icon' }]}>
@@ -49,10 +54,15 @@ const howAnchor = t.howAnchor ?? 'how-to-play';
   .ch-wordmark{width:200px;height:auto;display:block;margin-bottom:32px}
   .product-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px;font-size:24px;font-weight:500}.product-brand img{border-radius:12px}.ch-hero-visual.product-icon-visual img{width:min(100%,320px);border-radius:24%}.ch-hero-visual.product-icon-visual::before{background:radial-gradient(ellipse,var(--color-sky),transparent 65%)}.ch-details .product-notice{font-size:13px;margin-top:24px;color:var(--color-muted)}
   .ch-eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:500;color:var(--color-muted);margin:0 0 20px}
+  .ch-copy{min-width:0}
   .ch-copy h1{max-width:620px;text-wrap:balance}
   .ch-lead{max-width:500px;color:var(--color-body);margin:24px 0 0;line-height:1.7}
   .ch-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:32px}
   .ch-actions a{margin:0;gap:24px;min-height:48px}
+  .ch-action-links{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-sm)}
+  .ch-hero-actions{width:max-content;max-width:100%;flex-direction:column;align-items:stretch;gap:var(--space-lg)}
+  .ch-hero-actions .ch-action-links{min-width:0;justify-content:center}
+  .ch-store-link{flex-shrink:0;margin-inline:auto}
   .ch-hero-visual{margin:0;position:relative;display:flex;justify-content:center;padding:24px}
   .ch-hero-visual::before{content:'';position:absolute;inset:15% -20%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,var(--color-lavender),transparent 65%);filter:blur(32px);opacity:.45}
   .ch-hero-visual img{width:min(100%,290px);height:auto;border-radius:24px;border:1px solid var(--color-hairline);box-shadow:var(--shadow-float)}

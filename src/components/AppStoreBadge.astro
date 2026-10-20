@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../data/i18n';
+interface Props { href: string; locale: Locale; }
+const { href, locale } = Astro.props;
+const label = locale === 'tr' ? 'App Store’dan indirin' : 'Download on the App Store';
+const width = locale === 'tr' ? 151.29018 : 119.66407;
+---
+<a class="app-store-badge" href={href} target="_blank" rel="noopener noreferrer">
+  <img src={`/badges/app-store-${locale}.svg`} alt={label} width={width} height="40" />
+</a>
+<style>
+  .app-store-badge{display:inline-flex;align-items:center;vertical-align:middle;border-radius:6px}
+  .app-store-badge img{display:block;height:48px;width:auto;max-width:100%}
+</style>
