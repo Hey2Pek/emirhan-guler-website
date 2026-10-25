@@ -8,6 +8,7 @@ const t = colorhopPrivacy[locale];
 const content = { ...t, links: [
   { label: t.googlePrivacy, href: `https://policies.google.com/privacy?hl=${locale}` },
   { label: t.googlePartners, href: `https://policies.google.com/technologies/partner-sites?hl=${locale}` },
+  { label: t.firebasePrivacy, href: 'https://firebase.google.com/support/privacy' },
 ] };
 ---
 <PrivacyPage locale={locale} content={content} brand="ColorHop" backPath={localizedPath('/apps/colorhop/', locale)} icon="/apps/colorhop/icon.webp" />
