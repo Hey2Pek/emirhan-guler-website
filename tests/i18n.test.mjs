@@ -112,13 +112,30 @@ test('Hydra uses its real logo, translated product page, and a separate privacy 
     assert.match(html, locale === 'tr' ? /Serini büyüt, rozetlerini kazan/ : /Build your streak\. Earn your badges\./);
     assert.match(html, /href="#how-it-works"/);
     assert.ok(html.includes(`href="${localizedPath('/apps/hydra/privacy/', locale)}"`));
-    assert.doesNotMatch(html, /apps\.apple\.com|product-icon-visual|href=""/);
+    const storeUrl = locale === 'tr'
+      ? 'https://apps.apple.com/tr/app/hydra/id6776209975?l=tr'
+      : 'https://apps.apple.com/us/app/hydra-my-water-routine/id6776209975';
+    const badge = [...html.matchAll(/<a\b[^>]*class="app-store-badge"[^>]*>\s*<img\b[^>]*>/g)];
+    assert.equal(badge.length, 1, 'Reuse ColorHop’s single hero download badge.');
+    assert.ok(badge[0][0].includes(`href="${storeUrl}"`));
+    assert.ok(badge[0][0].includes(`src="/badges/app-store-${locale}.svg"`));
+    assert.match(badge[0][0], /target="_blank" rel="noopener noreferrer"/);
+    assert.match(html, /class="ch-store-link"/);
+    assert.doesNotMatch(html, /product-icon-visual|href=""/);
+    assert.doesNotMatch(html, /WeatherKit|App Group|weekend schedule|hafta sonu düzeni/i);
     const policy = pages.get(localizedPath('/apps/hydra/privacy/', locale));
     assert.match(policy, /Open-Meteo/);
     assert.match(policy, /id="location"/);
     assert.match(policy, /id="children"/);
     assert.match(policy, /id="audience"/);
     assert.match(policy, /id="health-limits"/);
+    assert.match(policy, /id="upcoming-ios"/);
+    assert.match(policy, /Apple WeatherKit/);
+    assert.match(policy, /Apple MapKit/);
+    assert.match(policy, /App Group/);
+    assert.match(policy, locale === 'tr' ? /henüz App Store sürümüne eklenmemiştir/ : /have not yet been added to the App Store version/);
+    assert.match(policy, locale === 'tr' ? /30 günlük sınır yoktur/ : /has no 30-day limit/);
+    assert.doesNotMatch(policy, /Günlük geçmiş son 30 kayıtlı günü saklar|Daily history retains the last 30 recorded days/);
     assert.match(policy, locale === 'tr' ? /Yaş, cinsiyet, isteğe bağlı kilo ve boy/ : /Age, gender, optional weight and height/);
     assert.match(policy, locale === 'tr' ? /şehir araması/ : /city search/);
     assert.match(policy, locale === 'tr' ? /90 gün/ : /90 days/);

@@ -16,6 +16,13 @@ export const apps: AppContent[] = [
       en: 'https://apps.apple.com/us/app/colorhop-layer-puzzle/id6818271856',
     },
   },
-  { slug: 'hydra', name: 'Hydra', appStoreUrl: null, logo: '/apps/hydra/icon.png' },
+  {
+    slug: 'hydra', name: 'Hydra', logo: '/apps/hydra/icon.png',
+    appStoreUrl: 'https://apps.apple.com/tr/app/hydra/id6776209975?l=tr',
+    appStoreUrls: {
+      tr: 'https://apps.apple.com/tr/app/hydra/id6776209975?l=tr',
+      en: 'https://apps.apple.com/us/app/hydra-my-water-routine/id6776209975',
+    },
+  },
   { slug: 'lotus', name: 'Lotus', appStoreUrl: null, logo: null },
 ];

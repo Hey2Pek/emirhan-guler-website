@@ -5,13 +5,14 @@ import { supportRetentionMonths, type PrivacyDocument } from './privacy';
 const links = [
   { label: 'Open-Meteo — Terms & Privacy', href: 'https://open-meteo.com/en/terms' },
   { label: 'Apple — Privacy Policy', href: 'https://www.apple.com/legal/privacy/' },
+  { label: 'Apple — WeatherKit & Privacy', href: 'https://developer.apple.com/weatherkit/' },
   { label: 'Google — Privacy Policy', href: 'https://policies.google.com/privacy' },
 ];
 
 export const hydraPrivacy = {
   tr: {
     title: 'Hydra Gizlilik Politikası',
-    updated: 'Son güncelleme: 16 Ekim 2026',
+    updated: 'Son güncelleme: 30 Ekim 2026',
     back: 'Hydra’ya dön',
     contents: 'Bu sayfada',
     intro: 'Bu politika, Hydra su takip ve hatırlatma uygulamasının kişisel verileri nasıl kullandığını açıklar. Hydra hesap açmadan çalışır; su ve egzersiz kayıtları ile tercihleriniz cihazınızın uygulama depolamasında tutulur. İsteğe bağlı konum ve hava bilgisi aşağıda açıklanan harici hizmetleri kullanır. Web sitesinin ayrı bir gizlilik politikası vardır.',
@@ -20,7 +21,7 @@ export const hydraPrivacy = {
         id: 'controller', title: 'Geliştirici ve iletişim',
         paragraphs: [
           'Hydra’nın geliştiricisi ve geliştiriciye gönderdiğiniz destek taleplerinden sorumlu kişi Türkiye’de bulunan Emirhan Güler’dir. Gizlilik soruları ve hak talepleri için ' + profile.email + ' adresine yazabilirsiniz.',
-          'Bu politika Hydra’nın mevcut işleyişini kapsar. İşletim sistemi, uygulama mağazası, e-posta ve hava durumu sağlayıcıları kendi hizmetlerindeki işlemler bakımından kendi politikalarını uygular.',
+          'Bu politika yayımlanmış Hydra sürümünü ve aşağıda ayrıca belirtilen, hazırlanmakta olan iOS güncellemesini birbirinden ayırır. Hazırlanan özelliklerin açıklanması, bunların indirdiğiniz sürümde bulunduğu anlamına gelmez. İşletim sistemi, uygulama mağazası, e-posta ve hava durumu sağlayıcıları kendi hizmetlerindeki işlemler bakımından kendi politikalarını uygular.',
         ],
       },
       {
@@ -36,6 +37,15 @@ export const hydraPrivacy = {
           'Yaş, cinsiyet, isteğe bağlı kilo ve boy, günlük aktivite seçimi, hesaplanan veya seçtiğiniz su hedefi, su miktarları ve zamanları, egzersiz türü, süre, yoğunluk ve isteğe bağlı mesafe veya tempo; günlük geçmiş ve seri bilgileriyle birlikte cihazda tutulur. Profil bilgileri cihazda, değiştirilebilir bir başlangıç hedefi tahmin etmek için kullanılır. Önceki sürümlerden kalan içecek kayıtları sıfırlayana kadar yerel depoda korunabilir; diğer içecekler su hedefine sayılmaz.',
           'Hatırlatma ve odak modu ayarları, uyanma/uyuma saatleri, dil tercihi, isteğe bağlı son konum ve hava bilgisi yerel saklanır. Egzersiz tahminini onaylayarak bugünün hedefine eklediğiniz miktar da egzersiz kaydıyla cihazda tutulur; kaydı silmek artışı geri alır. Önceki özel bardak tercihleri de korunabilir. Bu bilgiler sağlık ve günlük yaşamınız hakkında çıkarımlara imkân verebilir; paylaşırken dikkatli olun.',
           'Mevcut Hydra sürümünde bu profil ve günlük kayıtlarını alan bir geliştirici sunucusu, kullanıcı hesabı, reklam ağı veya uygulama içi analiz hizmeti yoktur. Profiliniz ve içecek ya da egzersiz geçmişiniz hava durumu isteğine eklenmez. Temel kayıt özellikleri internet bağlantısı olmadan çalışabilir.',
+        ],
+      },
+      {
+        id: 'upcoming-ios', title: 'Hazırlanan iOS güncellemesi',
+        paragraphs: [
+          'Bu bölümdeki WeatherKit, widget ve yeni bildirim eylemleri henüz App Store sürümüne eklenmemiştir. Yayımlandıklarında, bu özellikleri içeren güncellemeyi yükleyen kullanıcılar için aşağıdaki işleyiş geçerli olacaktır; mevcut hava hizmeti aşağıdaki konum bölümünde ayrıca açıklanır.',
+          'iOS hava bilgisi Apple WeatherKit, elle şehir araması Apple MapKit ile sağlanacaktır. Şehir arama metni ve hava için seçilen konum Apple’a iletilir. Hava isteğindeki enlem/boylam iki ondalık, cihazdaki son konum üç ondalık basamakla tutulur. Apple, WeatherKit konum bilgisinin yalnızca tahmin sağlamak için kullanıldığını, kişiyi tanımlayan bilgilerle ilişkilendirilmediğini ve istekler arasında takip edilmediğini belirtir. Profil, su ve egzersiz geçmişi bu isteklere eklenmez. Geliştirici Apple’ın sunucu günlüklerine erişmez veya bunlar için saklama süresi belirlemez. Bu güncellemede Open-Meteo çağrısı yapılmayacaktır.',
+          'İsteğe bağlı ana/kilit ekranı widget’ları günlük su miktarı ve hedefi gösterecektir. Widget ve bildirimden eklenen su; kayıt kimliği, miktar, zaman, hedef ve kaynak bilgisiyle cihazdaki ortak App Group alanında saklanacak, uygulama geçmişine tek kez aktarılacaktır. Hedef/bardak bilgisi, dil ve gerekli hatırlatma ayarları da bu alanda tutulacaktır; yaş, kilo, boy veya konum buraya kopyalanmayacaktır. Bu paylaşım aynı uygulama ile widget uzantısı arasındadır; geliştiricinin sunucusuna aktarım değildir. Sıfırlama eski ortak kayıtları geçersiz kılar ve sonraki eşitlemede temizler.',
+          'Bildirimde miktar yazarak su kaydetme, uygun hatırlatma saatlerinde 15 dakika erteleme ve isteğe bağlı ayrı hafta sonu saat/sıklık ayarları cihazda işlenecektir. Widget seçerseniz su bilgileriniz ana/kilit ekranında görünebilir; görünürlüğü sistemden yönetebilirsiniz. Bu özellikler yeni bir kullanıcı hesabı, reklam ağı veya analiz hizmeti eklemez.',
         ],
       },
       {
@@ -80,7 +90,7 @@ export const hydraPrivacy = {
         id: 'retention', title: 'Saklama, silme ve güvenlik',
         paragraphs: [
           'Yerel bilgiler uygulama depolamasında, kullanımınıza ve silme işlemlerinize bağlı olarak tutulur. Ayarlar → Profili ve Verileri Sıfırla işlemi profil, günlük kayıtlar, hedef geçmişi ve konum/hava durumu kayıtlarını temizler. Ayrı saklanan dil tercihi kalabilir. Tüm yerel verileri temizlemek için cihazınızın uygulama verilerini silme seçeneklerini kullanabilirsiniz; uygulamayı kaldırmanın yedekler üzerindeki etkisi işletim sistemine bağlıdır.',
-          'Günlük geçmiş son 30 kayıtlı günü saklar; bu 30 takvim günü değildir, seyrek kullanımda daha eski günler korunabilir. Seri özetleri ve tercihler sıfırlayana kadar daha uzun süre kalabilir.',
+          'Günlük geçmiş ve seri özetleri, siz verileri sıfırlayana veya uygulama verileri silinene kadar cihazda tutulur; güncel geçmişte 30 günlük sınır yoktur. Önceki sürümlerin silmiş olduğu kayıtlar geri getirilemez. Tercihler de sıfırlama işleminize göre yerel kalabilir.',
           'Sistem izinleri ve daha önce oluşturulmuş cihaz veya bulut yedekleri uygulama içi sıfırlamayla kendiliğinden kaldırılmaz. Destek yazışmaları, daha uzun saklama gerektiren bir hukuki yükümlülük veya uyuşmazlık olmadıkça, talep kapandıktan sonra en fazla ' + supportRetentionMonths + ' ay saklanır. Harici sağlayıcılar kendi saklama sürelerini belirler.',
           'Ağ istekleri HTTPS kullanır. Yerel kayıtlar işletim sisteminin uygulama depolamasında tutulur; Hydra ayrıca şifrelenmiş bir sağlık verisi kasası sunmaz. Cihaz erişimini ve kilit ekranı bildirimlerini korumanız önemlidir. Hiçbir depolama veya aktarım yöntemi mutlak güvenlik garantisi vermez.',
         ],
@@ -105,7 +115,7 @@ export const hydraPrivacy = {
         id: 'health-limits', title: 'Sağlık ve su hedefi tahminlerinin sınırları',
         paragraphs: [
           'Uygun profillerde egzersiz süresi ve tempo/yoğunluğundan isteğe bağlı bir hedef artışı da tahmin edilir. Seçenek başlangıçta kapalıdır; yalnızca onayladığınızda bugünün hedefine eklenir. Bu da klinik olarak doğrulanmış bir ihtiyaç hesabı değildir ve sıvı kısıtlaması olan kullanıcılar tarafından eklenmemelidir.',
-          'Hydra genel alışkanlık takibi sunar; tıbbi cihaz, teşhis veya tedavi hizmeti değildir. Uygun yetişkin profillerinde profil ve günlük aktivite bilgileriyle değiştirilebilir bir başlangıç su hedefi tahmin edilir; kullanıcı kendi hedefini de seçebilir. Bu hesap kişisel tıbbi sıvı ihtiyacını veya güvenli içme miktarını belirleyen, klinik olarak doğrulanmış bir yöntem değildir. Hava ve egzersiz kısa öneriler sunar; hedefe otomatik kesin bir su miktarı eklenmez. 18 yaş altı, gebelik veya emzirme bildirilen profillerde yetişkin hesabı kullanılmaz; uygun hedef sağlık uzmanıyla belirlenmelidir.',
+          'Hydra genel alışkanlık takibi sunar; tıbbi cihaz, teşhis veya tedavi hizmeti değildir. Uygun yetişkin profillerinde profil ve günlük aktivite bilgileriyle değiştirilebilir bir başlangıç su hedefi tahmin edilir; kullanıcı kendi hedefini de seçebilir. Bu hesap kişisel tıbbi sıvı ihtiyacını veya güvenli içme miktarını belirleyen, klinik olarak doğrulanmış bir yöntem değildir. Hava bilgisi tek başına hedefi artırmaz; egzersiz tahmini ise ancak yukarıdaki gibi onaylarsanız eklenir. 18 yaş altı, gebelik veya emzirme bildirilen profillerde yetişkin hesabı kullanılmaz; uygun hedef sağlık uzmanıyla belirlenmelidir.',
           'Bir sağlık uzmanının size verdiği sıvı önerisi veya kısıtlaması uygulama hedefinden önceliklidir. Böbrek veya kalp hastalığınız, sıvı kısıtlamanız, gebelik ya da emzirme gibi özel bir durumunuz varsa veya sıvı dengenizi etkileyen ilaçlar kullanıyorsanız uygulama hedefine dayanarak sıvı tüketiminizi değiştirmeden önce sağlık uzmanınıza danışın.',
         ],
       },
@@ -120,7 +130,7 @@ export const hydraPrivacy = {
   },
   en: {
     title: 'Hydra Privacy Policy',
-    updated: 'Last updated: October 16, 2026',
+    updated: 'Last updated: October 30, 2026',
     back: 'Back to Hydra',
     contents: 'On this page',
     intro: 'This policy explains how the Hydra water tracker and reminder uses personal information. Hydra works without an account; water and exercise records and preferences stay in app storage on your device. Optional location and weather information uses the external services described below. The website has its own privacy policy.',
@@ -129,7 +139,7 @@ export const hydraPrivacy = {
         id: 'controller', title: 'Developer and contact',
         paragraphs: [
           'Hydra is developed by Emirhan Güler, based in Türkiye, who is responsible for support requests sent to the developer. For privacy questions or rights requests, contact ' + profile.email + '.',
-          'This policy covers Hydra’s current operation. Operating-system, app-store, email and weather providers apply their own policies to processing within their services.',
+          'This policy distinguishes the released Hydra version from the iOS update in preparation, described separately below. Describing a planned feature does not mean it is available in the version you downloaded. Operating-system, app-store, email and weather providers apply their own policies to processing within their services.',
         ],
       },
       {
@@ -145,6 +155,15 @@ export const hydraPrivacy = {
           'Age, gender, optional weight and height, daily activity choice, your calculated or chosen water goal, water amounts and times, exercise type, duration, intensity and optional distance or pace stay on your device with daily history and streaks. Profile details are used on-device to estimate a changeable starting goal. Older drink records may remain locally until reset; other drinks do not count toward water goals.',
           'Reminder and focus-mode settings, waking/sleeping times, language preference and optional last location/weather information stay locally. An exercise estimate you confirm as an increase to today’s goal is also stored on-device with the workout; deleting the entry removes the increase. Older custom-cup preferences may also remain. These details may reveal health and lifestyle information; take care when sharing them.',
           'The current Hydra version has no developer backend receiving these profile or daily records, no user account, no advertising network and no in-app analytics service. Your profile and drink or exercise history are not included in weather requests. Basic logging can work without an internet connection.',
+        ],
+      },
+      {
+        id: 'upcoming-ios', title: 'iOS update in preparation',
+        paragraphs: [
+          'The WeatherKit, widget and new notification actions in this section have not yet been added to the App Store version. Once released, the following practices will apply to users who install the update containing these features; the existing weather service is described separately in the location section below.',
+          'On iOS, Apple WeatherKit will provide weather and Apple MapKit will provide manual city search. Search text and the location selected for weather are sent to Apple. Weather coordinates are rounded to two decimal places; the last on-device location uses three. Apple states that WeatherKit location is used only for forecasts, is not associated with personally identifiable information and is not tracked between requests. Profile, water and exercise history are not added to these requests. The developer cannot access Apple’s server logs or set their retention periods. This update will not make Open-Meteo requests.',
+          'Optional Home and Lock Screen widgets will display daily water intake and goals. Water added from a widget or notification will be stored in an on-device shared App Group with its entry identifier, amount, time, goal and source, then imported into app history once. Goal/cup display information, language and required reminder settings will also be stored there; age, weight, height and location will not be copied there. Sharing is between the app and its widget extension, not a transfer to a developer server. Resetting data invalidates old shared entries and clears them on the next sync.',
+          'Entering a water amount from a notification, snoozing for 15 minutes within reminder hours and choosing separate weekend times/frequency will be processed on-device. If you choose a widget, water information may appear on your Home or Lock Screen; manage visibility in system settings. These features do not add a user account, advertising network or analytics service.',
         ],
       },
       {
@@ -189,7 +208,7 @@ export const hydraPrivacy = {
         id: 'retention', title: 'Retention, deletion and security',
         paragraphs: [
           'Local information remains in app storage according to your use and deletion actions. Settings → Reset profile and data clears the profile, daily records, goal history and location/weather records. The separately stored language preference may remain. To clear all local data, use your device’s app-data deletion options; the effect of uninstalling on backups depends on the operating system.',
-          'Daily history retains the last 30 recorded days, not 30 calendar days; older dates may remain with infrequent use. Streak summaries and preferences may remain longer until reset.',
+          'Daily history and streak summaries remain on your device until you reset the data or app data is removed; current history has no 30-day limit. Records deleted by previous versions cannot be recovered. Preferences may also remain locally according to your reset choices.',
           'System permissions and previously created device or cloud backups are not automatically removed by an in-app reset. Support correspondence is kept for up to ' + supportRetentionMonths + ' months after a request is closed, unless a legal obligation or dispute requires longer retention. External providers set their own retention periods.',
           'Network requests use HTTPS. Local records are held in operating-system app storage; Hydra does not provide a separately encrypted health-data vault. Protect device access and lock-screen notifications. No storage or transmission method can guarantee absolute security.',
         ],
@@ -214,7 +233,7 @@ export const hydraPrivacy = {
         id: 'health-limits', title: 'Health and water-goal estimation limits',
         paragraphs: [
           'Eligible profiles may also receive an optional goal-increase estimate based on exercise duration and pace/intensity. The option starts off; only your confirmation adds it to today’s goal. This is not a clinically validated needs calculation either and should not be added by users with fluid restrictions.',
-          'Hydra provides general habit tracking, not a medical device, diagnosis or treatment service. For eligible adult profiles, profile and everyday activity details produce a changeable starting water estimate; users can also choose their own goal. This is not a clinically validated method for determining individual medical fluid needs or a safe amount to drink. Weather and exercise provide short advice; no exact water quantity is automatically added to the goal. The adult calculation is not used for profiles reporting an age under 18, pregnancy or breastfeeding; an appropriate goal should be chosen with a healthcare professional.',
+          'Hydra provides general habit tracking, not a medical device, diagnosis or treatment service. For eligible adult profiles, profile and everyday activity details produce a changeable starting water estimate; users can also choose their own goal. This is not a clinically validated method for determining individual medical fluid needs or a safe amount to drink. Weather alone does not increase the goal; an exercise estimate is added only with your confirmation as described above. The adult calculation is not used for profiles reporting an age under 18, pregnancy or breastfeeding; an appropriate goal should be chosen with a healthcare professional.',
           'Fluid advice or restrictions given by a healthcare professional take priority over the app’s goals. If you have kidney or heart disease, a fluid restriction, a special circumstance such as pregnancy or breastfeeding, or take medicines affecting fluid balance, consult your healthcare professional before changing fluid intake based on an app goal.',
         ],
       },
