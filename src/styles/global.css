@@ -57,8 +57,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-ink); out
 nav { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs); border: 1px solid var(--color-hairline); border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: var(--shadow-float); }
 nav a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--color-muted); transition: color 160ms ease; }
 nav a[aria-current], nav a:hover { color: var(--color-ink); }
-nav .nav-about { padding-inline: var(--space-lg); border-radius: var(--radius-pill); }
-nav .nav-about:hover { background: var(--color-surface-strong); }
+nav .nav-about, nav .nav-work { padding-inline: var(--space-lg); border-radius: var(--radius-pill); }
+nav .nav-about:hover, nav .nav-work:hover { background: var(--color-surface-strong); }
 nav .nav-contact { gap: var(--space-sm); padding: 10px 20px; border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-surface); white-space: nowrap; }
 nav .nav-contact:hover { background: var(--color-primary-active); color: var(--color-surface); }
 nav .nav-contact[aria-current] { color: var(--color-surface); }
@@ -144,7 +144,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: 64px; font-weight: 
   nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% - 8px); padding: var(--space-base) var(--space-lg) var(--space-lg); border-radius: var(--radius-card); }
   nav.open { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-xs); }
   nav a { min-height: 48px; }
-  nav .nav-about { padding-inline: 0; }
+  nav .nav-about, nav .nav-work { padding-inline: 0; }
   nav .nav-contact { margin: var(--space-sm) 0 0; justify-content: center; }
   .menu-toggle[aria-expanded='true'] i:first-child { transform: translateY(3px) rotate(45deg); }
   .menu-toggle[aria-expanded='true'] i:last-child { transform: translateY(-3px) rotate(-45deg); }
@@ -246,4 +246,42 @@ nav .dropdown-app { display: flex; align-items: center; gap: var(--space-base); 
   .showcase-caption { margin-top: var(--space-sm); }
   .showcase-caption a { font-size: 28px; }
   .showcase-controls { bottom: 28px; width: calc(100% - 24px); max-width: 350px; }
+}
+
+/* Portfolio: availability, social links, experience and projects */
+.availability { display: flex; align-items: center; gap: var(--space-xs); margin: var(--space-base) 0 0; color: var(--color-muted); font-size: 14px; }
+.availability-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #22a06b; box-shadow: 0 0 0 4px rgb(34 160 107 / 15%); }
+.social-links { display: inline-flex; gap: var(--space-xs); }
+.social-link { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--color-hairline); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-body); transition: color 160ms ease, border-color 160ms ease; }
+.social-link:hover { color: var(--color-ink); border-color: var(--color-muted); }
+.social-links.compact .social-link { width: 32px; height: 32px; border: 0; background: none; }
+.social-links.compact svg { width: 16px; height: 16px; }
+.portfolio-section { padding-bottom: var(--space-section); scroll-margin-top: var(--space-xl); }
+.portfolio-section h2 { font: 400 40px/1.2 var(--font-display); letter-spacing: -.5px; margin: 0; }
+.section-note { margin: 0; color: var(--color-muted); font-size: 14px; }
+.portfolio-section h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: 0; }
+.period { flex-shrink: 0; color: var(--color-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-base); }
+.timeline-item, .project-card { padding: var(--space-xl); border: 1px solid var(--color-hairline); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-soft); }
+.timeline-head, .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-base); }
+.timeline-company, .project-tagline { margin: 2px 0 0; color: var(--color-muted); font-size: 15px; }
+.points { margin: var(--space-base) 0 0; padding-left: 18px; color: var(--color-body); font-size: 15px; display: grid; gap: var(--space-xs); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-base) 0 0; padding: 0; }
+.chips li { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-surface-strong); color: var(--color-body); font-size: 12px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-base); }
+.project-card { display: flex; flex-direction: column; }
+.project-badge { align-self: flex-start; margin: var(--space-sm) 0 0; padding: 4px 12px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-peach), var(--color-lavender)); color: var(--color-ink); font-size: 12px; font-weight: 500; }
+.project-summary { margin: var(--space-base) 0 0; color: var(--color-body); font-size: 15px; flex: 1; }
+.project-links { display: flex; gap: var(--space-base); margin-top: var(--space-base); }
+.project-links a { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-hairline); }
+.project-links a:hover { text-decoration-color: var(--color-ink); }
+.app-status { display: inline-block; margin-top: var(--space-base); padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-surface-strong); color: var(--color-body); font-size: 13px; }
+.app-intro .introduction { text-align: center; }
+@media (max-width: 1023px) { .project-grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) {
+  .portfolio-section { padding-bottom: var(--space-xxl); }
+  .portfolio-section h2 { font-size: 30px; }
+  .timeline-item, .project-card { padding: var(--space-lg); }
+  .timeline-head, .project-top { flex-direction: column; gap: 4px; }
+  .social-link { width: 44px; height: 44px; }
 }

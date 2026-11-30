@@ -44,7 +44,7 @@ test('internal links resolve, section targets exist and navigation stays in the 
     for (const [tag, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
       if (!href.startsWith('/') && !href.startsWith('#')) continue;
       const target = new URL(href, `https://example.com${path}`);
-      if (/\.(webp|png)$/.test(target.pathname)) {
+      if (/\.(webp|png|pdf)$/.test(target.pathname)) {
         await access(new URL(`../dist${target.pathname}`, import.meta.url));
         continue;
       }

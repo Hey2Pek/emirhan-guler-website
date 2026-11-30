@@ -1,0 +1,43 @@
+---
+import { experience, projects } from '../data/projects';
+import { translations, type Locale } from '../data/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+<section id="experience" class="portfolio-section shell" aria-labelledby="experience-title">
+  <div class="section-heading"><h2 id="experience-title">{t.experience}</h2></div>
+  <ol class="timeline">
+    {experience.map(item => (
+      <li class="timeline-item">
+        <div class="timeline-head">
+          <div><h3>{item.role[locale]}</h3><p class="timeline-company">{item.company}</p></div>
+          <span class="period">{item.period}</span>
+        </div>
+        <ul class="points">{item.points[locale].map(point => <li>{point}</li>)}</ul>
+        <ul class="chips" aria-label="Stack">{item.stack.map(s => <li>{s}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="work" class="portfolio-section shell" aria-labelledby="work-title">
+  <div class="section-heading"><h2 id="work-title">{t.work}</h2><p class="section-note">{t.projectsIntro}</p></div>
+  <div class="project-grid">
+    {projects.map(project => (
+      <article class="project-card">
+        <div class="project-top">
+          <div>
+            <h3>{project.name}</h3>
+            <p class="project-tagline">{project.tagline[locale]}</p>
+          </div>
+          <span class="period">{project.period}</span>
+        </div>
+        {project.badge && <p class="project-badge">{project.badge[locale]}</p>}
+        <p class="project-summary">{project.summary[locale]}</p>
+        <ul class="chips" aria-label="Stack">{project.stack.map(s => <li>{s}</li>)}</ul>
+        {project.links.length > 0 && <div class="project-links">{project.links.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label[locale]} <span aria-hidden="true">↗</span></a>)}</div>}
+      </article>
+    ))}
+  </div>
+</section>

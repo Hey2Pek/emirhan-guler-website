@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import { profile } from '../data/profile';
 import { translations, localizedPath, type Locale } from '../data/i18n';
+import SocialLinks from '../components/SocialLinks.astro';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/eb-garamond/400.css';
@@ -9,7 +10,20 @@ import '../styles/global.css';
 interface Props { title?: string; description?: string; locale?: Locale; }
 const { locale = 'tr' } = Astro.props;
 const t = translations[locale];
-const { title = `${profile.name} — ${t.title}`, description = t.introduction } = Astro.props;
+const { title = `${profile.name} — ${t.title} · ${t.focus}`, description = t.introduction } = Astro.props;
+const ogImage = new URL('/og.png', Astro.site);
+const personLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site?.toString(),
+  jobTitle: `${translations.en.title} · ${translations.en.focus}`,
+  email: `mailto:${profile.email}`,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Dokuz Eylül University' },
+  address: { '@type': 'PostalAddress', addressLocality: 'İzmir', addressCountry: 'TR' },
+  sameAs: [profile.github, profile.linkedin],
+  knowsAbout: ['Machine Learning', 'Edge AI', 'AI Agents', 'Computer Vision', 'Mobile Development'],
+});
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const languageUrl = (language: Locale) => new URL(localizedPath(Astro.url.pathname, language), Astro.site);
 ---
@@ -24,12 +38,28 @@ const languageUrl = (language: Locale) => new URL(localizedPath(Astro.url.pathna
     <link rel="alternate" hreflang="tr" href={languageUrl('tr')} />
     <link rel="alternate" hreflang="en" href={languageUrl('en')} />
     <link rel="alternate" hreflang="x-default" href={languageUrl('tr')} />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={personLd} />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
     <Header locale={locale} />
     <main id="main"><slot /></main>
-    <footer id="contact" class="site-footer"><div class="shell"><span>© {new Date().getFullYear()} {profile.name}</span><div class="footer-links"><a class="footer-contact" href={localizedPath('/privacy/', locale)}>{t.privacy}</a><a class="footer-contact" href={`mailto:${profile.email}`}>{t.contact} · {profile.email} <span aria-hidden="true">↗</span></a></div></div></footer>
+    <footer id="contact" class="site-footer"><div class="shell"><span>© {new Date().getFullYear()} {profile.name}</span><div class="footer-links"><SocialLinks compact /><a class="footer-contact" href={localizedPath('/privacy/', locale)}>{t.privacy}</a><a class="footer-contact" href={`mailto:${profile.email}`}>{t.contact} · {profile.email} <span aria-hidden="true">↗</span></a></div></div></footer>
   </body>
 </html>

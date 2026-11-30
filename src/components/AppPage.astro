@@ -10,11 +10,12 @@ interface Props { app: AppContent; locale: Locale; }
 const { app, locale } = Astro.props;
 const t = translations[locale];
 ---
-{app.slug === 'colorhop' ? <ColorHopPage app={app} locale={locale} /> : app.slug === 'hydra' ? <ProductPage app={app} locale={locale} content={hydra[locale]} /> : <Layout locale={locale} title={`${app.name} — Emirhan Güler`} description={`${app.name} — ${t.appDescription}`}>
+{app.slug === 'colorhop' ? <ColorHopPage app={app} locale={locale} /> : app.slug === 'hydra' ? <ProductPage app={app} locale={locale} content={hydra[locale]} /> : <Layout locale={locale} title={`${app.name} — Emirhan Güler`} description={app.slug === 'lotus' ? t.lotusDescription : `${app.name} — ${t.appDescription}`}>
   <section class="intro app-intro" aria-labelledby="app-title">
     <Atmosphere />
     <div class="intro-content">
       <h1 id="app-title">{app.name}</h1>
+      {app.slug === 'lotus' && <><span class="app-status">{t.inDevelopment}</span><p class="introduction">{t.lotusDescription}</p></>}
       {app.appStoreUrl && <a class="button-primary" href={app.appStoreUrl} target="_blank" rel="noopener noreferrer">{t.viewInStore}</a>}
     </div>
   </section>

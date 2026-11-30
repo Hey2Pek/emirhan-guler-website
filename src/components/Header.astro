@@ -19,6 +19,7 @@ const currentPath = Astro.url.pathname;
     <button class="menu-toggle" type="button" aria-label={t.openMenu} data-open-label={t.openMenu} data-close-label={t.closeMenu} aria-expanded="false" aria-controls="navigation"><span class="menu-label">{t.menu}</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
     <nav id="navigation" aria-label={t.navigation}>
       <a class="nav-about" href={`${home}#about`} aria-current={currentPath === home ? 'page' : undefined}>{t.about}</a>
+      <a class="nav-work" href={`${home}#work`}>{t.workNav}</a>
       <div class="apps-menu">
         <button class:list={['apps-trigger', { active: currentPath.startsWith(localizedPath('/apps/', locale)) }]} type="button" aria-expanded="false" aria-controls="apps-dropdown">{t.apps} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></button>
         <div class="apps-dropdown" id="apps-dropdown" hidden>
