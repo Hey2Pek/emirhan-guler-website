@@ -24,5 +24,9 @@ export const apps: AppContent[] = [
       en: 'https://apps.apple.com/us/app/hydra-my-water-routine/id6776209975',
     },
   },
+  {
+    slug: 'meoword', name: 'Meoword', logo: '/apps/meoword/icon.webp',
+    appStoreUrl: null,
+  },
   { slug: 'lotus', name: 'Lotus', appStoreUrl: null, logo: null },
 ];

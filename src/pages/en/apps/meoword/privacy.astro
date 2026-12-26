@@ -1,0 +1,6 @@
+---
+import PrivacyPage from '../../../../components/PrivacyPage.astro';
+import { meowordPrivacy } from '../../../../data/meoword-privacy';
+import { localizedPath } from '../../../../data/i18n';
+---
+<PrivacyPage locale="en" content={meowordPrivacy.en} brand="Meoword" backPath={localizedPath('/apps/meoword/', 'en')} icon="/apps/meoword/icon.webp" />

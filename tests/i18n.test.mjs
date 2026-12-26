@@ -8,7 +8,7 @@ const source = await readFile(new URL('../src/data/i18n.ts', import.meta.url), '
 const module = { exports: {} };
 vm.runInNewContext(ts.transpile(source, { module: ts.ModuleKind.CommonJS }), { exports: module.exports });
 const { localizedPath } = module.exports;
-const routes = ['/', '/contact/', '/privacy/', '/apps/colorhop/', '/apps/colorhop/privacy/', '/apps/hydra/', '/apps/hydra/privacy/', '/apps/lotus/'];
+const routes = ['/', '/contact/', '/privacy/', '/apps/colorhop/', '/apps/colorhop/privacy/', '/apps/hydra/', '/apps/hydra/privacy/', '/apps/meoword/', '/apps/meoword/privacy/', '/apps/lotus/'];
 const pages = new Map();
 for (const route of routes) {
   for (const locale of ['tr', 'en']) {
@@ -144,6 +144,32 @@ test('Hydra uses its real logo, translated product page, and a separate privacy 
     assert.match(html, /Android/);
     assert.doesNotMatch(html, /tahmini ek sıvı|additional fluid estimate|İçecek ve egzersiz kayıtlarını|Keep drink and workout entries/);
     assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/hydra\/icon.png"/);
+    for (const [, src] of (html + policy).matchAll(/<img\b[^>]*src="([^"]+)"/g)) await access(new URL(`../dist${src}`, import.meta.url));
+  }
+});
+
+test('Meoword renders its real product page, translated privacy policy, and all image assets', async () => {
+  for (const locale of ['tr', 'en']) {
+    const html = pages.get(localizedPath('/apps/meoword/', locale));
+    assert.match(html, /class="ch-hero"/);
+    assert.match(html, /src="\/apps\/meoword\/wordmark.webp"/);
+    assert.match(html, /src="\/apps\/meoword\/home.webp"/);
+    assert.equal((html.match(/class="ch-shot"/g) ?? []).length, 7);
+    const shots = locale === 'tr'
+      ? ['01-oynanis', '02-sozluk', '03-gunluk', '04-hizli-pati', '05-ana-ekran', '06-gorevler', '07-magaza']
+      : ['01-gameplay', '02-dictionary', '03-daily', '04-blitz', '05-home', '06-missions', '07-shop'];
+    for (const name of shots) {
+      assert.ok(html.includes(`src="/apps/meoword/${locale}/${name}.webp"`));
+      assert.ok(html.includes(`/apps/meoword/${locale}/${name}-480.webp 480w`));
+      await access(new URL(`../dist/apps/meoword/${locale}/${name}-480.webp`, import.meta.url));
+    }
+    const otherLocale = locale === 'tr' ? 'en' : 'tr';
+    assert.ok(!html.includes(`/apps/meoword/${otherLocale}/`));
+    assert.ok(html.includes(`href="${localizedPath('/apps/meoword/privacy/', locale)}"`));
+    assert.match(pages.get(localizedPath('/', locale)), /src="\/apps\/meoword\/icon.webp"/);
+    const policy = pages.get(localizedPath('/apps/meoword/privacy/', locale));
+    assert.match(policy, /id="game-data"/);
+    assert.match(policy, /id="children"/);
     for (const [, src] of (html + policy).matchAll(/<img\b[^>]*src="([^"]+)"/g)) await access(new URL(`../dist${src}`, import.meta.url));
   }
 });
